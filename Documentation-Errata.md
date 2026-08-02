@@ -27,7 +27,7 @@ The source repository moved again after the E-001 through E-012 repair. These ar
 
 | Finding | Severity | Status | Current source of truth |
 |---|---|---|---|
-| E-013 historical status banner drift | Medium | Open | `docs/status.md` still says E4 active and mHC planned-soon; `docs/saga.md` and `docs/future-sagas-queue.md` supersede those two phrases |
+| E-013 historical status banner drift | Medium | **Resolved (2026-08-02, `0767c0d5`)** | `docs/status.md` banner no longer restates live roadmap state; it links to `CHANGES.md` / `saga.md` / `benchmarks.md` / `future-sagas-queue.md` instead |
 | E-014 mHC priority changed | Medium | Resolved in roadmap, stale elsewhere | `docs/future-sagas-queue.md` parks mHC CPU work behind MTP and defers mHC accelerator work |
 | E-015 E4 completion changed MLX scope | High | Resolved in current architecture/design docs | `docs/architecture.md`, `docs/future-saga-gpu-training.md`, `docs/saga.md`, and `docs/benchmarks.md` now describe resident MLX training |
 
@@ -47,7 +47,7 @@ flowchart LR
 
 ### E-013: the `docs/status.md` historical banner became stale
 
-**Severity: Medium. Status: open.** The historical banner added by the repair commit was directionally correct, but it froze two fast-moving statements: “E4 active” and “mHC planned-soon.” Later on 2026-08-02, E4 completed and the roadmap parked mHC behind MTP.
+**Severity: Medium. Status: resolved (2026-08-02, commit [`0767c0d5`](https://github.com/sw-ml-study/sw-mlpl/commit/0767c0d5)).** The historical banner added by the repair commit was directionally correct, but it froze two fast-moving statements: “E4 active” and “mHC planned-soon.” Later on 2026-08-02, E4 completed and the roadmap parked mHC behind MTP. The revised banner follows the recommendation below: it no longer duplicates live roadmap state and links to the living sources instead.
 
 This does not make the old scoreboard authoritative again. Its pointers to `CHANGES.md`, `docs/saga.md`, `docs/benchmarks.md`, and `docs/future-sagas-queue.md` remain correct. The banner should eventually say E4 complete, E5 next, and mHC parked/deferred, or avoid duplicating live roadmap state altogether.
 
@@ -201,7 +201,7 @@ The original maintenance list is retained here as an audit record. Items 1-7 wer
 
 The remaining current documentation work is narrower:
 
-1. Update the `docs/status.md` historical banner so it does not say E4 is active or mHC planned-soon.
+1. ~~Update the `docs/status.md` historical banner~~ done 2026-08-02 (`0767c0d5`): the banner now links to living sources instead of restating roadmap state.
 2. Continue the mechanical old-path sweep beyond the high-visibility banners.
 3. Keep CUDA wording explicit that general resident-tape training awaits `cuda-resident-tensors`.
 4. Avoid copying fast-moving roadmap ordering into historical status pages; link to `docs/future-sagas-queue.md` instead.
