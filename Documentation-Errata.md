@@ -30,12 +30,15 @@ The source repository moved again after the E-001 through E-012 repair. These ar
 | E-013 historical status banner drift | Medium | **Resolved (2026-08-02, `0767c0d5`)** | `docs/status.md` banner no longer restates live roadmap state; it links to `CHANGES.md` / `saga.md` / `benchmarks.md` / `future-sagas-queue.md` instead |
 | E-014 mHC priority changed | Medium | Resolved in roadmap | `docs/future-sagas-queue.md` is the sole source for ordering; user-facing source docs do not advertise mHC work |
 | E-015 E4 completion changed MLX scope | High | Resolved in current architecture/design docs | `docs/architecture.md`, `docs/future-saga-gpu-training.md`, `docs/saga.md`, and `docs/benchmarks.md` now describe resident MLX training |
-| E-017 user-facing dev-jargon purge | Medium | **Resolved (2026-08-02, `ec26f5a8`)** | User direction: user-facing docs (glossary, lang-reference, README tour, demo text, essays) say WHAT/HOW only -- all saga/step/Stage/version-stamp/"deferred"/future-enhancement phrasing swept (~70 sites); the rule + banned-phrasings list now lives in repo CLAUDE.md ("User-facing docs: what and how -- never when or plans") |
+| E-017 user-facing dev-jargon purge | Medium | **Substantially resolved (2026-08-02, `ec26f5a8`); README residuals in E-022** | Glossary, language reference, README feature text, demo text, and essays were swept at roughly 70 sites; the rule now lives in repo CLAUDE.md, while the README documentation index still contains development-status phrasing |
 | E-019 glossary concept coverage | Low | **Resolved (2026-08-02, `775c4eb2`)** | ICRL and 15 more project-direction concepts (MTP, rejection sampling, test-time compute, knowledge graphs, scaffolding, synthetic data, Pareto frontier, TRM/HRM/BDH/mHC, EBM/Hopfield/JEPA/world models) added as educational glossary entries |
 | E-018 glossary builtin coverage | Medium | **Resolved (2026-08-02, `b4fa5acf`)** | User report: running_product absent from the online glossary; audit found 12 catalog builtins never mentioned. 12 entries added + a coverage test (every catalog builtin must be mentioned in docs/glossary.md); the ~40 heading-less builtins are queued maintenance. Same day: glossary search became a filtered all-matches view (`82b6d704`) |
 | E-016 (feature note, not an erratum) | Low | Recorded 2026-08-02 | Playground gained the "Thinking in Arrays" APL2 demo (data-loop vs time-loop pedagogy, commit `c909864f`); Life/attention demo text updated to match -- wiki Demos page updated in the same step |
 | E-018 wiki user-facing dev-jargon purge | Medium | Resolved in this reconciliation | Public wiki pages now state capabilities and unsupported boundaries in present tense; saga, roadmap, milestone, planned/deferred, and development-status material is confined to this errata page |
 | E-019 deprecated names in examples | Low | Resolved in this reconciliation | Wiki examples now use `range` rather than the deprecated `iota`; no wiki example used the deprecated `cumprod` alias (`running_product` is the preferred name) |
+| E-020 glossary builtin coverage gaps | Medium | **Resolved (2026-08-02, `b4fa5acf`)** | Missing entries were added for 13 catalog names, and a test now requires every documented builtin to be mentioned in `docs/glossary.md` |
+| E-021 glossary concept gaps | Medium | **Resolved (2026-08-02, `775c4eb2`)** | Sixteen project-vocabulary concepts were added, including ICRL, MTP, mHC, test-time compute, reasoning architectures, energy models, and world models |
+| E-022 README accuracy after documentation sweep | High | Open | README still contains a deprecated `iota` example, old `apps/mlpl-web` path, root-incompatible Cargo examples, development-status prose, and contradictory count policy; details below |
 
 ### Documentation-error pattern
 
@@ -51,6 +54,7 @@ The repairs reveal a recurring family of documentation errors rather than isolat
 | Generated counts written by hand | Demo, lesson, and glossary counts disagree after content changes | Avoid counts or generate them from the registry |
 | Backend scope without residency detail | A device block can be mistaken for proof that an entire training graph ran on that accelerator | State the supported execution path and the CPU fallback boundary directly |
 | Research notes linked as user guidance | Exploratory designs expose abandoned names and hypothetical APIs | Link runnable examples, reference docs, or source components instead |
+| Search/reference coverage gaps | A builtin or core concept exists but cannot be found by its expected name | Test catalog coverage and add direct, cross-linked glossary entries |
 
 ### Current project sequence relevant to this audit
 
@@ -100,6 +104,30 @@ The corrected user-facing material now follows three rules:
 3. Keep chronology, prioritization, and implementation history on this errata page or in dedicated source planning/status records.
 
 The wiki sweep also replaced the deprecated `iota` examples with `range`, removed development-plan links from user resource lists, corrected MLX general-training coverage, and retained CUDA's exact CPU-fallback boundary.
+
+### E-020 and E-021: glossary terms were missing
+
+**Severity: Medium. Status: resolved.** A user report that `running_product` could not be found exposed a wider reference-coverage gap. The builtin audit added direct entries for `argtop_k`, `emit_frame`, `engram_stats`, `flatten`, `floor`/`ceil`/`round`, `knn_graph`, `loss_curve`, `loss_landscape`, `pi`/`e`, `range`, `running_product`, and `train_val_curve`. The `running_sum` builtin was added with its own language-reference and glossary entries.
+
+The glossary data crate now tests every documented inspect-catalog builtin for at least one glossary mention. This prevents a builtin from becoming completely undiscoverable, although it does not require a dedicated heading for every builtin.
+
+A separate vocabulary audit added ICRL, Multi-Token Prediction, rejection sampling, test-time compute, knowledge graphs, scaffolded reasoning, synthetic data, Pareto frontiers, TRM, HRM, Dragon Hatchling, mHC, energy-based models, Hopfield networks, JEPA, and world models. Entries use present-tense capability notes: concepts without MLPL support say “Not in MLPL” rather than referring to development intentions.
+
+### E-022: README is improved but not fully accurate
+
+**Severity: High. Status: open.** The README's component-workspace Quick Start is correct, its glossary search description matches the all-results behavior, and its hard-coded glossary/demo counts were removed. The following issues remain:
+
+- The feature example still calls deprecated `iota(6)` instead of `range(6)`.
+- The repository summary says the browser playground “runs both via WASM,” an editing error that obscures the simple claim that it runs via WASM.
+- The REPL feature description points to `apps/mlpl-web`; the current crate is `components/web/crates/mlpl-web`.
+- The Demo Scripts block uses root-style `cargo run -p mlpl-repl` commands even though the repository has no root `Cargo.toml`. If run inside `components/cli`, its `demos/...` paths are also wrong.
+- The parity-test command and some development commands omit the owning component workspace or `--manifest-path`.
+- The backend documentation section still uses “shipped,” “planned,” “future work,” and saga-record links despite the user-facing documentation rule.
+- The text says generated-content counts are not hard-coded, but the Tutorial section hard-codes “58 lessons.” The number currently matches `lessons.toml`; the policy statement and implementation still contradict each other.
+- “Demos that walk through every language feature end-to-end” is broader than the repository's actual coverage guarantee. The glossary test guarantees that every documented builtin is mentioned, not that every language feature has a complete demo.
+- “Compile to Rust / native (v0.8.0)” attaches a release stamp to a stable capability.
+
+The README remains usable for its manifest-path Quick Start and high-level tour, but it should not be treated as the sole authority for paths, backend boundaries, or exhaustive feature coverage until these items are corrected.
 
 ---
 

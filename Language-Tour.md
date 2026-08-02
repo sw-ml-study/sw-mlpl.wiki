@@ -12,7 +12,7 @@ transpose(M)
 reduce_add(M, 1)
 ```
 
-Arithmetic is element-wise with scalar broadcasting. The language includes reshape, transpose, indexing, rotation, composition, reductions, matrix multiplication, math functions, comparisons, random generation, and structural introspection.
+Arithmetic is element-wise with scalar broadcasting. The language includes reshape, transpose, indexing, rotation, composition, reductions, matrix multiplication, math functions, comparisons, random generation, structural introspection, and the `running_sum` and `running_product` scan specializations.
 
 Named axes attach meaning to dimensions:
 

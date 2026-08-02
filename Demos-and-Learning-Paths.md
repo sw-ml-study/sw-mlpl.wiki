@@ -51,4 +51,4 @@ The repository also publishes literate HTML for selected demonstrations and cont
 
 Browse the repository's [`demos` directory](https://github.com/sw-ml-study/sw-mlpl/tree/main/demos), [demo scripts guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/demos-scripts.md), [`examples/literate`](https://github.com/sw-ml-study/sw-mlpl/tree/main/examples/literate), and [published literate index](https://sw-ml-study.github.io/sw-mlpl/literate/).
 
-The Engram Hash, Learnable Phrase Memory, and Tiny LM + Engram demos cover addressing, trainable memory, and integration with an attention model. The **Thinking in Arrays** demo contrasts removable element-by-element data loops with legitimate time or recurrence loops.
+The Engram Hash, Learnable Phrase Memory, and Tiny LM + Engram demos cover addressing, trainable memory, and integration with an attention model. The **Thinking in Arrays** demo contrasts removable element-by-element data loops with legitimate time or recurrence loops, then shows how associative cases become `running_sum` or `running_product` expressions.

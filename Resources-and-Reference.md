@@ -30,6 +30,12 @@ This page separates wiki navigation from source-repository documents. Wiki pages
 - [Thinking in Arrays: loops you keep, loops you lose](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/thinking-in-arrays.md)
 - [Glossary source](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/glossary.md)
 
+### Glossary coverage
+
+The browser glossary searches all matching entries and orders the best match first. It covers language keywords, documented builtins, and ML concepts used to understand the demos. A repository test checks that every builtin in the inspect catalog is mentioned in the glossary.
+
+Dedicated entries include array and visualization tools such as `range`, `flatten`, `running_sum`, `running_product`, `argtop_k`, `emit_frame`, `engram_stats`, `knn_graph`, `loss_curve`, `loss_landscape`, and `train_val_curve`. Concept entries include ICL, ICRL, MTP, test-time compute, rejection sampling, scaffolded reasoning, synthetic data, knowledge graphs, mHC, Engram, TRM, HRM, Dragon Hatchling, energy-based models, Hopfield networks, JEPA, Pareto frontiers, and world models. When MLPL does not implement a concept, the entry says so directly and points to the closest usable construct when one exists.
+
 ## Deployment and hardware documentation
 
 - [Deployment configurations](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/configurations.md)
