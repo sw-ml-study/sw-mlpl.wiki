@@ -60,7 +60,7 @@ sequenceDiagram
 
 ## Training flow and backend seam
 
-The evaluator owns language semantics and identifies active device scopes. CPU uses the general tape. MLX and CUDA expose shared forward-op concepts but currently use backend-specific recognized training paths for true on-device autodiff/optimizer work. Persistent device handles are the architectural bridge to a general device-aware tape.
+The evaluator owns language semantics and identifies active device scopes. CPU uses dense host arrays and the general tape. MLX uses persistent device handles throughout the general tape and optimizer. CUDA dispatches forward operations and recognized LoRA or two-linear MLP training shapes to Candle; other training shapes use the CPU tape.
 
 ## Design properties
 
@@ -71,4 +71,4 @@ The evaluator owns language semantics and identifies active device scopes. CPU u
 - Optional platform dependencies remain target/feature gated.
 - Browser, server, and native clients share evaluator semantics without sharing the same deployment constraints.
 
-Read the source repository's [architecture](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/architecture.md), [repository structure](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/repo-structure.md), [loose-coupling notes](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/loose-coupling.md), and [evaluation decomposition](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/eval-decomposition-saga.md).
+Read the source repository's [architecture](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/architecture.md), [repository structure](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/repo-structure.md), and [loose-coupling notes](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/loose-coupling.md).

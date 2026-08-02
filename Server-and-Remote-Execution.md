@@ -37,7 +37,7 @@ sequenceDiagram
     S-->>C: SVG, HTML, image, or JSON artifact
 ```
 
-## Shipped server capabilities
+## Server capabilities
 
 - Create sessions, evaluate programs, inspect workspace state, and check health.
 - Stream metrics with Server-Sent Events.
@@ -55,7 +55,7 @@ sequenceDiagram
 - Keep loopback binding for local use.
 - Require authentication for non-loopback exposure.
 - Restrict CORS to known origins.
-- Treat GPU peers and any future LLM reverse proxy as trust boundaries.
+- Treat GPU peers as trust boundaries. The server does not expose an LLM reverse proxy.
 - Do not place secrets inside MLPL source or browser bundles.
 
 ## Operational choices

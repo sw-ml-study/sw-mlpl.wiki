@@ -52,11 +52,9 @@ Tic-tac-toe demonstrates game logic, minimax/self-play data, policy models, and 
 
 Clone a model, perturb parameters reproducibly, rank candidate specialists, and visualize specialization. This makes model ensembles and perturbation research concrete on CPU and on supported MLX paths.
 
-## Engram and upcoming mHC research
+## Engram conditional-memory experiments
 
-Engram is in progress. The repository can demonstrate deterministic n-gram addressing, trainable conditional memory, differentiable `apply_engram`, Engram statistics, and a CPU Tiny-LM with an Engram inserted after attention. The broader target includes persistent-device execution, an MLX Engram demo, injection into imported small/large models, scalable tables and checkpoints, and eventual CUDA parity.
-
-mHC is planned soon. Its anticipated use case is to express and visualize Manifold-Constrained Hyper-Connections: constrained projection/parameterization operations and nontrivial residual-stream topology. No current mHC builtin or completed demo should be inferred from the planning/research documents.
+Demonstrate deterministic n-gram addressing, trainable conditional memory, differentiable `apply_engram`, Engram health statistics, and a CPU Tiny-LM with an Engram inserted after attention. MLPL does not provide mHC layers or constrained hyper-connection builtins.
 
 ## LLM-assisted experimentation
 

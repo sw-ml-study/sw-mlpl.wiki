@@ -28,10 +28,27 @@ The source repository moved again after the E-001 through E-012 repair. These ar
 | Finding | Severity | Status | Current source of truth |
 |---|---|---|---|
 | E-013 historical status banner drift | Medium | **Resolved (2026-08-02, `0767c0d5`)** | `docs/status.md` banner no longer restates live roadmap state; it links to `CHANGES.md` / `saga.md` / `benchmarks.md` / `future-sagas-queue.md` instead |
-| E-014 mHC priority changed | Medium | Resolved in roadmap, stale elsewhere | `docs/future-sagas-queue.md` parks mHC CPU work behind MTP and defers mHC accelerator work |
+| E-014 mHC priority changed | Medium | Resolved in roadmap | `docs/future-sagas-queue.md` is the sole source for ordering; user-facing source docs do not advertise mHC work |
 | E-015 E4 completion changed MLX scope | High | Resolved in current architecture/design docs | `docs/architecture.md`, `docs/future-saga-gpu-training.md`, `docs/saga.md`, and `docs/benchmarks.md` now describe resident MLX training |
 | E-017 user-facing dev-jargon purge | Medium | **Resolved (2026-08-02, `ec26f5a8`)** | User direction: user-facing docs (glossary, lang-reference, README tour, demo text, essays) say WHAT/HOW only -- all saga/step/Stage/version-stamp/"deferred"/future-enhancement phrasing swept (~70 sites); the rule + banned-phrasings list now lives in repo CLAUDE.md ("User-facing docs: what and how -- never when or plans") |
 | E-016 (feature note, not an erratum) | Low | Recorded 2026-08-02 | Playground gained the "Thinking in Arrays" APL2 demo (data-loop vs time-loop pedagogy, commit `c909864f`); Life/attention demo text updated to match -- wiki Demos page updated in the same step |
+| E-018 wiki user-facing dev-jargon purge | Medium | Resolved in this reconciliation | Public wiki pages now state capabilities and unsupported boundaries in present tense; saga, roadmap, milestone, planned/deferred, and development-status material is confined to this errata page |
+| E-019 deprecated names in examples | Low | Resolved in this reconciliation | Wiki examples now use `range` rather than the deprecated `iota`; no wiki example used the deprecated `cumprod` alias (`running_product` is the preferred name) |
+
+### Documentation-error pattern
+
+The repairs reveal a recurring family of documentation errors rather than isolated wrong sentences:
+
+| Error kind | Why it confuses users | Preferred form |
+|---|---|---|
+| Development chronology in reference text | Saga names, step numbers, release stamps, and ship dates explain repository history instead of the feature | State what the feature does and how to invoke it |
+| Roadmap promises in capability descriptions | “Planned,” “deferred,” and “future enhancement” blur the boundary between usable and imagined behavior | Say “not supported,” “not implemented,” or omit the non-feature |
+| Live status copied into stable pages | “Active,” “next,” and ordered phase lists become stale as soon as priorities change | Keep ordering only in dedicated planning/status records |
+| Historical implementation paths | Old `apps/*`, root `crates/*`, or service paths send users to files that no longer exist | Link the current component workspace or user command |
+| Version-bound stable concepts | Labels such as “v0.19 builtin” make permanent syntax read like temporary release notes | Name the builtin, type, or command without a version |
+| Generated counts written by hand | Demo, lesson, and glossary counts disagree after content changes | Avoid counts or generate them from the registry |
+| Backend scope without residency detail | A device block can be mistaken for proof that an entire training graph ran on that accelerator | State the supported execution path and the CPU fallback boundary directly |
+| Research notes linked as user guidance | Exploratory designs expose abandoned names and hypothetical APIs | Link runnable examples, reference docs, or source components instead |
 
 ### Current project sequence relevant to this audit
 
@@ -51,7 +68,7 @@ flowchart LR
 
 **Severity: Medium. Status: resolved (2026-08-02, commit [`0767c0d5`](https://github.com/sw-ml-study/sw-mlpl/commit/0767c0d5)).** The historical banner added by the repair commit was directionally correct, but it froze two fast-moving statements: “E4 active” and “mHC planned-soon.” Later on 2026-08-02, E4 completed and the roadmap parked mHC behind MTP. The revised banner follows the recommendation below: it no longer duplicates live roadmap state and links to the living sources instead.
 
-This does not make the old scoreboard authoritative again. Its pointers to `CHANGES.md`, `docs/saga.md`, `docs/benchmarks.md`, and `docs/future-sagas-queue.md` remain correct. The banner should eventually say E4 complete, E5 next, and mHC parked/deferred, or avoid duplicating live roadmap state altogether.
+This does not make the old scoreboard authoritative again. Its pointers to `CHANGES.md`, `docs/saga.md`, `docs/benchmarks.md`, and `docs/future-sagas-queue.md` remain correct. The banner now avoids duplicating live roadmap state.
 
 ### E-014: mHC is parked, not next
 
@@ -69,6 +86,18 @@ The authoritative record is [the future sagas queue](https://github.com/sw-ml-st
 **Severity: High. Status: resolved in current source docs.** E4 replaced the eager per-operation MLX training path with a `TensorHandle` seam and device-resident autograd/optimizer state. General MLX models can now train resident; the old bespoke fast paths were demoted beneath the resident path. A small number of exact CPU kernels, notably fused cross-entropy backward, still cross the seam and are observable through counters.
 
 The correction is backend-specific: CUDA has not yet implemented the resident `DeviceOps` seam and still relies on recognized per-shape GPU training routes. Current sources now state this distinction in [architecture](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/architecture.md), [the landed GPU-training design](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/future-saga-gpu-training.md), [the saga history](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/saga.md), and [benchmarks](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/benchmarks.md).
+
+### E-017 and E-018: development language leaked into user documentation
+
+**Severity: Medium. Status: resolved in the source and wiki sweeps.** The source cleanup found roughly 70 instances across the README, glossary, language reference, essays, and demo text. The wiki repeated the same pattern in its home page, capability matrix, backend pages, demo catalog, language tour, use cases, architecture links, and resource index.
+
+The corrected user-facing material now follows three rules:
+
+1. Describe implemented behavior in present tense.
+2. Describe an unavailable boundary as “not supported” or “not implemented,” without promising when it changes.
+3. Keep chronology, prioritization, and implementation history on this errata page or in dedicated source planning/status records.
+
+The wiki sweep also replaced the deprecated `iota` examples with `range`, removed development-plan links from user resource lists, corrected MLX general-training coverage, and retained CUDA's exact CPU-fallback boundary.
 
 ---
 

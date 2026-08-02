@@ -6,7 +6,7 @@ The fastest start is the [hosted browser playground](https://sw-ml-study.github.
 
 1. Open the playground and stay on the REPL tab.
 2. Enter `1 + 2`, then `[1, 2, 3] * 10`.
-3. Enter `X : [batch, feat] = reshape(iota(6), [2, 3])`.
+3. Enter `X : [batch, feat] = reshape(range(6), [2, 3])`.
 4. Run `labels(X)` and `reduce_add(X, "feat")`.
 5. Pick a demo from **Load Demo...**, then open the Tutorial and `?` documentation dialog.
 

@@ -36,12 +36,11 @@ This page separates wiki navigation from source-repository documents. Wiki pages
 - [Running on Apple Silicon](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/running-with-apple-silicon.md)
 - [Using MLX](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/using-mlx.md)
 - [Using the MLX service](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/using-mlx-service.md)
-- [CUDA foundation implementation record](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/saga-cuda-foundation.md)
-- [CUDA demo parity record](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/saga-cuda-demo-parity.md)
-- [General GPU training design](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/future-saga-gpu-training.md)
+- [CUDA runtime crates](https://github.com/sw-ml-study/sw-mlpl/tree/main/components/cuda-rt)
+- [CUDA model crates](https://github.com/sw-ml-study/sw-mlpl/tree/main/components/cuda-model)
+- [CUDA evaluator integration](https://github.com/sw-ml-study/sw-mlpl/tree/main/components/cuda-eval)
 - [CLI server guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/using-cli-server.md)
-- [Engram saga plan](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/engram-sagas-plan.md)
-- [Paper-driven development notes, including mHC](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/paper-driven-development.txt)
+- [Engram core](https://github.com/sw-ml-study/sw-mlpl/tree/main/components/engram)
 
 ## Architecture and implementation
 
@@ -51,19 +50,21 @@ This page separates wiki navigation from source-repository documents. Wiki pages
 - [Memory model](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/memory-model.md)
 - [Visualization IR](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/viz-ir.md)
 - [Web architecture](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/mlpl-web-architecture.md)
-- [Evaluation decomposition](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/eval-decomposition-saga.md)
-
-## Status, history, and planning
-
-- [Current commit log summary](https://github.com/sw-ml-study/sw-mlpl/blob/main/CHANGES.md)
-- [Release changelog](https://github.com/sw-ml-study/sw-mlpl/blob/main/CHANGELOG.md)
-- [Saga status](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/status.md)
-- [Saga overview](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/saga.md)
-- [Forward plan](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/plan.md)
-
-Status documents age at different rates. Prefer current source, tests, `CHANGES.md`, and completed saga records over an older guide's “planned” label. Prefer explicit limitation/design documents over assuming that a crate name implies general production capability.
 
 See [Documentation Errata](Documentation-Errata) for a concrete, non-destructive audit of stale source documentation found while building this wiki.
+
+## Planning, status, and history records
+
+These repository documents are development records rather than user-facing capability guides:
+
+- [Change history](https://github.com/sw-ml-study/sw-mlpl/blob/main/CHANGES.md)
+- [Release changelog](https://github.com/sw-ml-study/sw-mlpl/blob/main/CHANGELOG.md)
+- [Historical saga status](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/status.md)
+- [Saga history](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/saga.md)
+- [Long-form project plan](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/plan.md)
+- [Current development queue](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/future-sagas-queue.md)
+
+Use these to study project chronology and direction. Use the preceding reference sections and capability pages for present behavior.
 
 ## Code and runnable material
 

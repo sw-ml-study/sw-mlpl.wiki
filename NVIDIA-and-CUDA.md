@@ -1,6 +1,6 @@
 # NVIDIA and CUDA
 
-The current repository contains a real, tested CUDA vertical slice for Linux x86-64 with NVIDIA hardware. It uses Hugging Face Candle and cudarc, exposes `device("cuda")`, supports GPU forward operations, and accelerates recognized LoRA and MLP training shapes. Older `docs/using-cuda.md` text predates this implementation and should be read as historical design, not current status.
+MLPL provides CUDA execution on Linux x86-64 with NVIDIA hardware. It uses Hugging Face Candle and cudarc, exposes `device("cuda")`, supports GPU forward operations, and accelerates recognized LoRA and MLP training shapes.
 
 ## Platform and build gate
 
@@ -10,7 +10,7 @@ CUDA crates are gated on all three conditions:
 - `target_os = "linux"`
 - `target_arch = "x86_64"`
 
-The foundation was proven on an RTX 5060 Ti with CUDA 13.2 and compute capability `sm_120`. Other NVIDIA/toolkit combinations need their own compatible `CUDA_COMPUTE_CAP`, driver, and Candle/cudarc support.
+The tested reference configuration uses an RTX 5060 Ti with CUDA 13.2 and compute capability `sm_120`. Other NVIDIA/toolkit combinations need their own compatible `CUDA_COMPUTE_CAP`, driver, and Candle/cudarc support.
 
 Representative environment and test command from the CUDA training component:
 
@@ -41,7 +41,7 @@ flowchart LR
     Metrics --> Client
 ```
 
-## Shipped capability
+## Capabilities
 
 - CUDA runtime crates for conversion, matmul, reshape, transpose, arithmetic, unary activations, reductions, normalization, and cross-entropy-related operations.
 - Traceable CUDA forward primitives for embedding, RMS normalization, causal attention, LoRA linear, and demo-model assembly.
@@ -52,15 +52,14 @@ flowchart LR
 
 ## Critical limitation
 
-General arbitrary-model GPU training is not yet provided by a device-aware autograd tape. The evaluator recognizes specific backend training forms, notably the head-only LoRA path and the two-linear LoRA MLP. Unsupported training graphs can fall through to CPU tape execution. Ordinary supported forward operations may still dispatch to CUDA, but that does not make the whole training loop GPU-resident.
+CUDA does not provide general arbitrary-model GPU training through a device-aware autograd tape. The evaluator recognizes specific backend training forms, notably the head-only LoRA path and the two-linear LoRA MLP. Unsupported training graphs use CPU tape execution. Ordinary supported forward operations may still dispatch to CUDA, but that does not make the whole training loop GPU-resident.
 
-There is not yet a separate `mlpl-cuda-serve` peer mirroring every aspect of the MLX peer service. The shipped vertical slice uses a CUDA-enabled `mlpl-serve` on the GPU host. Multi-GPU, NCCL, distributed training, and LAN auto-discovery remain future work.
+CUDA runs inside a CUDA-enabled `mlpl-serve` on the GPU host. A separate `mlpl-cuda-serve` peer, multi-GPU execution, NCCL, distributed training, and LAN auto-discovery are not supported.
 
 ## Best current uses
 
 - Run and study the CUDA LoRA and tic-tac-toe demonstrations.
 - Validate CPU/CUDA numerical parity.
 - Connect the full browser UI to a Linux/NVIDIA compute host.
-- Develop the persistent device-tensor and general GPU-autograd architecture.
 
-Source references: [CUDA foundation status](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/saga-cuda-foundation.md), [CUDA demo parity](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/saga-cuda-demo-parity.md), [GPU demo roadmap](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/gpu-demos-roadmap.md), [general GPU training design](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/future-saga-gpu-training.md), and [`components/cuda-rt`](https://github.com/sw-ml-study/sw-mlpl/tree/main/components/cuda-rt).
+Source references: [`components/cuda-rt`](https://github.com/sw-ml-study/sw-mlpl/tree/main/components/cuda-rt), [`components/cuda-model`](https://github.com/sw-ml-study/sw-mlpl/tree/main/components/cuda-model), [`components/cuda-eval`](https://github.com/sw-ml-study/sw-mlpl/tree/main/components/cuda-eval), and the [CUDA training crate notes](https://github.com/sw-ml-study/sw-mlpl/blob/main/components/cuda-rt/crates/mlpl-cuda-train/README.md).

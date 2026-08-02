@@ -13,7 +13,7 @@ The demos are executable documentation. In the browser, each is paired with an i
 | Fine-tuning | CPU LoRA, MLX LoRA, CUDA LoRA, tic-tac-toe policy fine-tuning |
 | Vision | Patchification, ViT attention patterns, multi-head comparisons, prediction galleries |
 | Embeddings | PCA, t-SNE, UMAP comparisons, 2-D/3-D embedding views |
-| Research ideas | Neural Thickets, perturbation, in-progress Engram memory, feasibility estimation; mHC planned soon |
+| Research ideas | Neural Thickets, perturbation, Engram conditional memory, feasibility estimation |
 | Simulation and games | Tic-tac-toe, minimax/self-play, Game of Life, pattern zoo, glider gun |
 | Visualization | Scatter, line, bar, heatmap, boundaries, 3-D, animated frames, model IR |
 | Integration | Remote MLX, connected GPU demos, LLM tool calls, analysis demo |
@@ -51,4 +51,4 @@ The repository also publishes literate HTML for selected demonstrations and cont
 
 Browse the repository's [`demos` directory](https://github.com/sw-ml-study/sw-mlpl/tree/main/demos), [demo scripts guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/demos-scripts.md), [`examples/literate`](https://github.com/sw-ml-study/sw-mlpl/tree/main/examples/literate), and [published literate index](https://sw-ml-study.github.io/sw-mlpl/literate/).
 
-The Engram Hash, Learnable Phrase Memory, and Tiny LM + Engram demos represent completed early milestones, not completion of the Engram program. mHC is a planned upcoming demo/research track and has no shipped demo at this snapshot.
+The Engram Hash, Learnable Phrase Memory, and Tiny LM + Engram demos cover addressing, trainable memory, and integration with an attention model. The **Thinking in Arrays** demo contrasts removable element-by-element data loops with legitimate time or recurrence loops.

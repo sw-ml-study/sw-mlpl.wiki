@@ -5,7 +5,7 @@ MLPL combines array-language concision with explicit ML concepts and an inspecta
 ## Arrays and shape
 
 ```mlpl
-v = iota(6)
+v = range(6)
 M = reshape(v, [2, 3])
 M * 10
 transpose(M)
@@ -17,7 +17,7 @@ Arithmetic is element-wise with scalar broadcasting. The language includes resha
 Named axes attach meaning to dimensions:
 
 ```mlpl
-X : [batch, feature] = reshape(iota(12), [4, 3])
+X : [batch, feature] = reshape(range(12), [4, 3])
 labels(X)
 reduce_add(X, "feature")
 ```
@@ -46,7 +46,7 @@ The reverse-mode tape covers the array operations used by the model layer. `grad
 
 ## Model DSL
 
-Models are composable values, not opaque external objects. Important building blocks include linear and LoRA linear layers, activation layers, chains, residual connections, normalization, embeddings, positional encodings, attention and causal attention, convolutional/recurrent pieces, and the currently evolving Engram memory components.
+Models are composable values, not opaque external objects. Important building blocks include linear and LoRA linear layers, activation layers, chains, residual connections, normalization, embeddings, positional encodings, attention and causal attention, recurrent pieces, and Engram memory components.
 
 ```mlpl
 mdl = chain(
@@ -82,6 +82,6 @@ The interpreter is the broad interactive path. For a supported subset, `mlpl!` e
 
 For exact syntax and builtins, use the source repository's [language reference](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/lang-reference.md), [usage guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/usage.md), and [compiler guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/compiler-guide.md).
 
-## Paper-driven work in progress
+## Engram conditional memory
 
-Engram already has CPU addressing primitives, an `engram` Model DSL value, `apply_engram`, differentiation, health statistics, and Tiny-LM integration. Those are completed foundations inside a larger in-progress program; GPU residency, MLX acceleration, large-model injection, checkpointing/scaling, and CUDA parity are not all complete. mHC is planned soon as a separate architecture experiment around constrained hyper-connections, residual-stream topology, parameterization, and visualization. It should not yet appear in a list of runnable language constructs.
+Engram support includes deterministic n-gram addressing, gathered memory rows, an `engram` Model DSL value, differentiable `apply_engram`, health statistics, and Tiny-LM integration. Engram execution uses the CPU path; MLX- and CUDA-resident Engram operations are not supported.

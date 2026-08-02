@@ -8,7 +8,7 @@
 | Named axes and structured shape errors | Yes | Yes | Yes | Yes |
 | Model DSL | Yes | Yes | Yes | Yes |
 | CPU autograd and optimizers | Yes | Yes | Fallback | Fallback |
-| General arbitrary-model GPU training | No | No | In progress | Planned architecture |
+| General arbitrary-model GPU training | No | N/A | Yes | No |
 | Supported LoRA GPU training fast path | No | N/A | Yes | Yes |
 | Supported two-linear MLP GPU training path | No | N/A | Yes | Yes |
 | Tiny/tutorial training | Yes, size-limited | Yes | Mixed by model path | Mixed by model path |
@@ -25,8 +25,7 @@
 | SSE training telemetry and cancel | Connected client | Yes | Yes | Yes |
 | Session persistence and reattach | Connected client | Yes | Yes | Yes |
 | Compilation to Rust/native | Build elsewhere | Yes, subset | CPU target subset | CPU target subset |
-| Engram research track | Early CPU slices | In progress | Planned next phases | Later parity phase |
-| mHC architecture experiment | Planned | Planned soon | Planned | Planned |
+| Engram conditional memory | Yes, CPU | Yes, CPU | CPU execution | CPU execution |
 
 ## Reading GPU claims correctly
 
@@ -41,6 +40,6 @@ flowchart TD
     Tape --> Notice[Do not interpret scope alone as GPU training]
 ```
 
-The project is actively moving toward persistent device tensors and a device-aware autograd tape. Until that is complete, confirm device telemetry and supported architecture rather than assuming `device("mlx")` or `device("cuda")` makes an arbitrary training loop GPU-resident.
+MLX uses persistent device tensors and a device-aware autograd tape for general training. CUDA accelerates recognized LoRA and two-linear MLP training shapes; other CUDA-scoped training uses the CPU tape. Confirm device telemetry rather than inferring residency from the device scope alone.
 
 See [Execution Surfaces](Execution-Surfaces) for deployment choices and the individual backend pages for build and limitation details.
