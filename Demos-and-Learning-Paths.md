@@ -6,7 +6,7 @@ The demos are executable documentation. In the browser, each is paired with an i
 
 | Family | Examples and concepts |
 |---|---|
-| Language foundations | Basics, computation, matrix operations, APL2 structure, errors, lenses |
+| Language foundations | Basics, computation, matrix operations, APL2 structure, loop-avoidance (Thinking in Arrays: data loops vanish, time recurrences survive, scans absorb the associative borderline), errors, lenses |
 | Classical ML | Logistic/softmax classification, k-means, PCA, kNN, Gaussian Naive Bayes |
 | Neural networks | Tiny MLP, moons/circles MLP, gradient flow, architecture diagrams |
 | Attention and language | Attention, transformer blocks, tiny LM training/generation, tokenization |
