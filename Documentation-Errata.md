@@ -1,6 +1,31 @@
 # Documentation Errata
 
-This is a read-only audit of documentation in the `sw-mlpl` source repository as inspected on 2026-08-01. No source documentation was changed. Entries identify contradictions or likely stale material and point to stronger current evidence.
+This page audits documentation in the `sw-mlpl` source repository. Original audit: 2026-08-01. **Resolution pass: 2026-08-02** -- the source docs were repaired against this list (saga E4 step 009); the table below records what changed. New findings should be appended here whenever a step documents new features, and resolved findings should be marked rather than deleted (this page doubles as the audit trail).
+
+## Resolution status (2026-08-02)
+
+| Finding | Status | How it was addressed |
+|---|---|---|
+| E-001 CUDA guide "planned" | **Resolved** | `docs/using-cuda.md` now opens with a SUPERSEDED banner pointing at the shipped scope (`saga-cuda-foundation.md`, `saga-cuda-demo-parity.md`); the stale status block was removed |
+| E-002 broad GPU-training wording | **Substantially resolved** | E4 landed general resident-tape training on MLX (no longer fast-path-only); remaining precise-language work (resident vs fallback vs forced) is documented in `docs/benchmarks.md` seam-counter terms |
+| E-003 root build commands | **Resolved** | README Quick Start and Development sections rewritten for component workspaces / `--manifest-path` |
+| E-004 configurations eras | **Resolved (banner)** | `docs/configurations.md` opens with an errata note superseding the "planned" server sections and old install paths |
+| E-005 architecture pre-CUDA | **Resolved (banner)** | `docs/architecture.md` opens with an errata note: in-process CUDA slice shipped; peer service/distributed still future |
+| E-006 MLX guide staleness | **Resolved (banner)** | `docs/using-mlx.md` errata note: LoRA shipped, CUDA slice shipped, path mapping, and the E4 resident-tape supersession of the perf caveat; the LoRA section status flipped to SHIPPED |
+| E-007 old monolith paths | **Partially resolved** | Banners in the affected guides state the `components/<name>/crates/*` mapping; a mechanical per-line path sweep remains future work |
+| E-008 status.md scoreboard | **Resolved (banner)** | `docs/status.md` marked HISTORICAL with pointers to `CHANGES.md`, `docs/saga.md`, `docs/benchmarks.md`, `docs/future-sagas-queue.md` |
+| E-009 Engram planned/implemented split | **Resolved (banner)** | status.md banner records E1-E3 complete / E4 active; the engram saga plan remains the roadmap |
+| E-010 mHC status | **Resolved** | mHC listed as a planned bounded track (3 sagas) in `docs/future-sagas-queue.md`; status.md banner names it planned-soon |
+| E-011 README counts conflict | **Resolved** | Hard-coded playground counts removed from README (generated content, labeled as such) |
+| E-012 README backend roadmap | **Resolved** | README roadmap section rewritten: MLX/CUDA/Ollama framed by shipped scope with per-guide caveats |
+
+Process rule instituted (same step): repository CLAUDE.md now carries a "Wiki errata discipline" section and the /mw-cp checkpoint playbook gained a docs-gate item -- any step that documents new features or flips a doc claim must update this page (and the affected wiki pages) in the same step.
+
+---
+
+The original audit follows, unchanged except for this header.
+
+Entries identify contradictions or likely stale material and point to stronger current evidence.
 
 ## How to use this page
 

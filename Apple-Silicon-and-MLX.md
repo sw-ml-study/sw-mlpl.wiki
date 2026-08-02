@@ -1,6 +1,6 @@
 # Apple Silicon and MLX
 
-MLPL's MLX backend runs on Apple Silicon and exposes the same `device`-scoped language shape used by CUDA. Current work is converting the original eager host-round-trip implementation into persistent GPU-resident tensors so Metal performs general workloads efficiently.
+MLPL's MLX backend runs on Apple Silicon and exposes the same `device`-scoped language shape used by CUDA. As of saga E4 (2026-08-01) Metal is enabled and the original eager host-round-trip implementation has been replaced by persistent GPU-resident tensors: a `TensorHandle` seam carries lazy MLX arrays through the autograd tape, so forward values, gradients, and Adam moments stay on the GPU across `train` steps.
 
 ## Basic source shape
 
@@ -40,19 +40,22 @@ flowchart TD
 - MLX-specific demos including LoRA, tic-tac-toe, neural-thicket, tiny-LM-oriented work, and remote/service flows, with availability depending on the current registry and build.
 - A separate peer service integrated with the session server.
 
-## Critical limitation
+## Current execution model (post-E4)
 
-The older implementation converted `DenseArray` f64 data to MLX f32 and back around individual operations. More importantly, arbitrary `adam` graphs not recognized by a backend-specific fast path can use the CPU autograd tape. Therefore a GPU scope is not, by itself, proof that an arbitrary model trained on Metal.
+The E4 resident tape landed: `device("mlx") { train N { adam(...) } }` runs the whole loop with weights, tape intermediates, gradients, and optimizer moments resident on Metal. One general limitation and one performance reality remain:
 
-The active persistent-tensor work enables Metal and introduces device-resident handles so forward values, tape intermediates, gradients, optimizer moments, and updates can remain on GPU. Treat general arbitrary-model GPU training as in progress until that work and parity coverage complete.
+- A few structural gradient kernels (notably fused cross-entropy backward) still run on the exact-f64 CPU path; the mixed-residency accumulator re-uploads their results, and seam counters (`uploads` / `downloads` / `submits` / `cpu_fallbacks`) expose exactly what crossed the boundary.
+- Per-operation dispatch is the floor: a tiny-LM training step submits roughly 200 lazy MLX ops, so at very small model sizes the CPU interpreter still wins. Measured crossover (50-step warm loops, 2026-08-01): CPU wins at d=32; MLX wins about 1.3x at d=128 and about 5x at d=256. The `tiny_lm_train_step_d256` bench pins the win in-repo (about 3x).
+
+See the "Saga E4 step 008" section of the [benchmarks doc](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/benchmarks.md) for the full before/after tables and seam profiles.
 
 ## When MLX helps
 
-- Larger supported workloads that amortize launch overhead.
-- Supported LoRA/MLP demo training paths.
+- Models around d=128 and up, where kernel work amortizes the per-op dispatch floor (see the crossover table in the benchmarks doc).
+- General `adam`/`train` loops -- no longer only the recognized LoRA/MLP fast-path shapes.
 - Remote Apple compute accessed through the browser or another machine.
 - Research on unified-memory and persistent device-tensor execution.
 
-Tiny models may remain faster on CPU. Measure release builds and inspect device telemetry.
+Tiny models remain faster on CPU (per-op dispatch dominates below roughly d=128). Measure release builds and inspect the seam counters.
 
 Source references: [MLX guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/using-mlx.md), [MLX service guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/using-mlx-service.md), [GPU training design](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/future-saga-gpu-training.md), and [`components/native-rt`](https://github.com/sw-ml-study/sw-mlpl/tree/main/components/native-rt).
