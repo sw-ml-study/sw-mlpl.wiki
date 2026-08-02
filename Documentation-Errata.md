@@ -1,25 +1,72 @@
 # Documentation Errata
 
-This page audits documentation in the `sw-mlpl` source repository. Original audit: 2026-08-01. **Resolution pass: 2026-08-02** -- the source docs were repaired against this list (saga E4 step 009); the table below records what changed. New findings should be appended here whenever a step documents new features, and resolved findings should be marked rather than deleted (this page doubles as the audit trail).
+This page audits documentation in the `sw-mlpl` source repository. Original audit: 2026-08-01. **Resolution pass: 2026-08-02** -- the source docs were repaired against this list in commit [`7a985122`](https://github.com/sw-ml-study/sw-mlpl/commit/7a985122b0475c29f1c2fff3e96dc18e3ed963b3) (saga E4 step 009). **Follow-up reconciliation: 2026-08-02** -- E4 subsequently closed in [`df7731b5`](https://github.com/sw-ml-study/sw-mlpl/commit/df7731b5) and the roadmap was reordered in [`16f0d78f`](https://github.com/sw-ml-study/sw-mlpl/commit/16f0d78f). The tables below preserve both the original findings and later status drift.
 
 ## Resolution status (2026-08-02)
 
 | Finding | Status | How it was addressed |
 |---|---|---|
 | E-001 CUDA guide "planned" | **Resolved** | `docs/using-cuda.md` now opens with a SUPERSEDED banner pointing at the shipped scope (`saga-cuda-foundation.md`, `saga-cuda-demo-parity.md`); the stale status block was removed |
-| E-002 broad GPU-training wording | **Substantially resolved** | E4 landed general resident-tape training on MLX (no longer fast-path-only); remaining precise-language work (resident vs fallback vs forced) is documented in `docs/benchmarks.md` seam-counter terms |
+| E-002 broad GPU-training wording | **Resolved for MLX; open for CUDA** | E4 closed on 2026-08-02 with general resident-tape MLX training. CUDA still uses recognized `gpu_step` shapes until the deferred `cuda-resident-tensors` saga |
 | E-003 root build commands | **Resolved** | README Quick Start and Development sections rewritten for component workspaces / `--manifest-path` |
 | E-004 configurations eras | **Resolved (banner)** | `docs/configurations.md` opens with an errata note superseding the "planned" server sections and old install paths |
 | E-005 architecture pre-CUDA | **Resolved (banner)** | `docs/architecture.md` opens with an errata note: in-process CUDA slice shipped; peer service/distributed still future |
 | E-006 MLX guide staleness | **Resolved (banner)** | `docs/using-mlx.md` errata note: LoRA shipped, CUDA slice shipped, path mapping, and the E4 resident-tape supersession of the perf caveat; the LoRA section status flipped to SHIPPED |
 | E-007 old monolith paths | **Partially resolved** | Banners in the affected guides state the `components/<name>/crates/*` mapping; a mechanical per-line path sweep remains future work |
-| E-008 status.md scoreboard | **Resolved (banner)** | `docs/status.md` marked HISTORICAL with pointers to `CHANGES.md`, `docs/saga.md`, `docs/benchmarks.md`, `docs/future-sagas-queue.md` |
-| E-009 Engram planned/implemented split | **Resolved (banner)** | status.md banner records E1-E3 complete / E4 active; the engram saga plan remains the roadmap |
-| E-010 mHC status | **Resolved** | mHC listed as a planned bounded track (3 sagas) in `docs/future-sagas-queue.md`; status.md banner names it planned-soon |
+| E-008 status.md scoreboard | **Resolved as historical; banner drifted** | `docs/status.md` is correctly marked HISTORICAL and points to current sources, but its banner still says E4 is active and mHC planned-soon; see E-013 |
+| E-009 Engram planned/implemented split | **Resolved; status advanced** | E1-E3 remain complete; E4 is now complete and E5 `engram-mlx` is the next substrate saga. E6-E9 and Engram CUDA remain deferred |
+| E-010 mHC status | **Superseded by roadmap reorder** | mHC is not planned-soon now. CPU phases are parked behind MTP; MLX and CUDA phases are deferred. See E-014 |
 | E-011 README counts conflict | **Resolved** | Hard-coded playground counts removed from README (generated content, labeled as such) |
 | E-012 README backend roadmap | **Resolved** | README roadmap section rewritten: MLX/CUDA/Ollama framed by shipped scope with per-guide caveats |
 
 Process rule instituted (same step): repository CLAUDE.md now carries a "Wiki errata discipline" section and the /mw-cp checkpoint playbook gained a docs-gate item -- any step that documents new features or flips a doc claim must update this page (and the affected wiki pages) in the same step.
+
+## Follow-up reconciliation after the repair commit
+
+The source repository moved again after the E-001 through E-012 repair. These are the current corrections as of 2026-08-02:
+
+| Finding | Severity | Status | Current source of truth |
+|---|---|---|---|
+| E-013 historical status banner drift | Medium | Open | `docs/status.md` still says E4 active and mHC planned-soon; `docs/saga.md` and `docs/future-sagas-queue.md` supersede those two phrases |
+| E-014 mHC priority changed | Medium | Resolved in roadmap, stale elsewhere | `docs/future-sagas-queue.md` parks mHC CPU work behind MTP and defers mHC accelerator work |
+| E-015 E4 completion changed MLX scope | High | Resolved in current architecture/design docs | `docs/architecture.md`, `docs/future-saga-gpu-training.md`, `docs/saga.md`, and `docs/benchmarks.md` now describe resident MLX training |
+
+### Current project sequence relevant to this audit
+
+```mermaid
+flowchart LR
+    E4[E4 resident MLX complete] --> E5[E5 Engram on MLX next]
+    E5 --> KV[KV cache]
+    KV --> MTP[MTP training]
+    MTP --> Spec[MTP self-speculation]
+    Spec --> MHC[mHC CPU phases parked behind MTP]
+    MHC --> MHCAccel[mHC accelerator phases deferred]
+    E5 --> EngramLater[Engram E6-E9 deferred]
+    EngramLater --> EngramCuda[Engram CUDA deferred]
+```
+
+### E-013: the `docs/status.md` historical banner became stale
+
+**Severity: Medium. Status: open.** The historical banner added by the repair commit was directionally correct, but it froze two fast-moving statements: “E4 active” and “mHC planned-soon.” Later on 2026-08-02, E4 completed and the roadmap parked mHC behind MTP.
+
+This does not make the old scoreboard authoritative again. Its pointers to `CHANGES.md`, `docs/saga.md`, `docs/benchmarks.md`, and `docs/future-sagas-queue.md` remain correct. The banner should eventually say E4 complete, E5 next, and mHC parked/deferred, or avoid duplicating live roadmap state altogether.
+
+### E-014: mHC is parked, not next
+
+**Severity: Medium. Status: roadmap corrected.** The original audit requested an explicit mHC status, and the first repair described it as a bounded planned-soon track. User direction on 2026-08-02 reordered the queue:
+
+- E5 `engram-mlx` remains next.
+- The MTP program follows E5: generation-state/KV cache, MTP training, then MTP self-speculation.
+- `mhc-p1-constrained-transforms` and `mhc-p2-cpu-layer` are parked behind MTP, not cancelled.
+- `mhc-p3-mlx-resident` and `mhc-cuda` are deferred.
+
+The authoritative record is [the future sagas queue](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/future-sagas-queue.md), not the older `docs/status.md` banner or research transcripts.
+
+### E-015: E4 completed general resident training on MLX only
+
+**Severity: High. Status: resolved in current source docs.** E4 replaced the eager per-operation MLX training path with a `TensorHandle` seam and device-resident autograd/optimizer state. General MLX models can now train resident; the old bespoke fast paths were demoted beneath the resident path. A small number of exact CPU kernels, notably fused cross-entropy backward, still cross the seam and are observable through counters.
+
+The correction is backend-specific: CUDA has not yet implemented the resident `DeviceOps` seam and still relies on recognized per-shape GPU training routes. Current sources now state this distinction in [architecture](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/architecture.md), [the landed GPU-training design](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/future-saga-gpu-training.md), [the saga history](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/saga.md), and [benchmarks](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/benchmarks.md).
 
 ---
 
@@ -140,9 +187,9 @@ At this snapshot, mHC is planned soon. It should be clearly listed in a current 
 
 **Severity: Medium.** The README groups `using-mlx.md` and `using-cuda.md` under “forward-looking, not yet shipped,” despite MLX having shipped long ago and the current CUDA vertical slice being implemented. `using-ollama.md` is similarly framed by an older Saga-19 status even though `llm_call` and `:ask` work exist in native paths.
 
-## Recommended future source-doc maintenance order
+## Original maintenance recommendations and current remainder
 
-This wiki does not perform these changes. If the repository documentation is later refreshed, the highest-value order is:
+The original maintenance list is retained here as an audit record. Items 1-7 were addressed by the 2026-08-02 repair commit through rewrites, generated-count removal, or explicit supersession banners:
 
 1. Fix root build/install commands for component workspaces.
 2. Replace `docs/using-cuda.md` with a current shipped-scope guide.
@@ -151,6 +198,13 @@ This wiki does not perform these changes. If the repository documentation is lat
 5. Refresh `docs/status.md` with CUDA, post-v0.20 work, Engram E1-E4, and mHC planned-soon status.
 6. Mechanically update former `apps`, `crates`, and `services` paths.
 7. Generate playground content counts from the registry at build time.
+
+The remaining current documentation work is narrower:
+
+1. Update the `docs/status.md` historical banner so it does not say E4 is active or mHC planned-soon.
+2. Continue the mechanical old-path sweep beyond the high-visibility banners.
+3. Keep CUDA wording explicit that general resident-tape training awaits `cuda-resident-tensors`.
+4. Avoid copying fast-moving roadmap ordering into historical status pages; link to `docs/future-sagas-queue.md` instead.
 
 ## Audit boundary
 
