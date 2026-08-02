@@ -27,6 +27,7 @@ This page separates wiki navigation from source-repository documents. Wiki pages
 - [REPL guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/repl-guide.md)
 - [Compiler guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/compiler-guide.md)
 - [Error handling](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/error-handling.md)
+- [Thinking in Arrays: loops you keep, loops you lose](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/thinking-in-arrays.md)
 - [Glossary source](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/glossary.md)
 
 ## Deployment and hardware documentation
