@@ -30,6 +30,7 @@ The source repository moved again after the E-001 through E-012 repair. These ar
 | E-013 historical status banner drift | Medium | **Resolved (2026-08-02, `0767c0d5`)** | `docs/status.md` banner no longer restates live roadmap state; it links to `CHANGES.md` / `saga.md` / `benchmarks.md` / `future-sagas-queue.md` instead |
 | E-014 mHC priority changed | Medium | Resolved in roadmap, stale elsewhere | `docs/future-sagas-queue.md` parks mHC CPU work behind MTP and defers mHC accelerator work |
 | E-015 E4 completion changed MLX scope | High | Resolved in current architecture/design docs | `docs/architecture.md`, `docs/future-saga-gpu-training.md`, `docs/saga.md`, and `docs/benchmarks.md` now describe resident MLX training |
+| E-017 user-facing dev-jargon purge | Medium | **Resolved (2026-08-02, `ec26f5a8`)** | User direction: user-facing docs (glossary, lang-reference, README tour, demo text, essays) say WHAT/HOW only -- all saga/step/Stage/version-stamp/"deferred"/future-enhancement phrasing swept (~70 sites); the rule + banned-phrasings list now lives in repo CLAUDE.md ("User-facing docs: what and how -- never when or plans") |
 | E-016 (feature note, not an erratum) | Low | Recorded 2026-08-02 | Playground gained the "Thinking in Arrays" APL2 demo (data-loop vs time-loop pedagogy, commit `c909864f`); Life/attention demo text updated to match -- wiki Demos page updated in the same step |
 
 ### Current project sequence relevant to this audit
