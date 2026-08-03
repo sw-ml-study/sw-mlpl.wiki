@@ -53,6 +53,7 @@ See the [benchmarks document](https://github.com/sw-ml-study/sw-mlpl/blob/main/d
 
 - Models around d=128 and up, where kernel work amortizes the per-op dispatch floor (see the crossover table in the benchmarks doc).
 - General `adam`/`train` loops -- no longer only the recognized LoRA/MLP fast-path shapes.
+- Engram-in-chain training runs fully resident (selection-matmul gather with exact scatter-ADD backward; one CPU fallback per step -- fused cross-entropy backward); the "MLX Tiny LM + Engram" demo is the worked example, and the engram chain crosses over to an MLX win near d=128 like the base tiny LM.
 - Remote Apple compute accessed through the browser or another machine.
 - Research on unified-memory and persistent device-tensor execution.
 
