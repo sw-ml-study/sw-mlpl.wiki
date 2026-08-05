@@ -7,8 +7,9 @@ The demos are executable documentation. In the browser, each is paired with an i
 | Family | Examples and concepts |
 |---|---|
 | Data forge | Rejection sampling / best-of-N, graph multi-hop task generation with held-out regions, arithmetic curriculum with the interference lesson |
+| Experiment quality | Robustness suite (one model, five conditions), scaffold dependence (train with hints, test without), Pareto frontier with the pareto_plot staircase |
 | Language foundations | Basics, computation, matrix operations, APL2 structure, loop-avoidance (Thinking in Arrays: data loops vanish, time recurrences survive, scans absorb the associative borderline), errors, lenses |
-| Classical ML | Logistic/softmax classification, k-means, PCA, kNN, Gaussian Naive Bayes |
+| Classical ML | Logistic/softmax classification, k-means, PCA, kNN, Gaussian Naive Bayes, linear SVM + kernel trick, decision stump, voting ensemble, metrics playground |
 | Neural networks | Tiny MLP, moons/circles MLP, gradient flow, architecture diagrams |
 | Attention and language | Attention, transformer blocks, tiny LM training/generation, tokenization |
 | Fine-tuning | CPU LoRA, MLX LoRA, CUDA LoRA, tic-tac-toe policy fine-tuning |

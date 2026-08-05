@@ -272,3 +272,16 @@ The remaining current documentation work is narrower:
 ## Audit boundary
 
 This audit focuses on high-visibility user, deployment, backend, architecture, status, Engram, and mHC documentation. It is not a line-by-line verification of every historical plan or research transcript. Planning files are expected to preserve historical ideas; the issue is when they are linked or labeled as current reference without a supersession notice.
+
+### E-023: REPL-command documentation was incomplete and drift-prone (RESOLVED 2026-08-05)
+
+User review found the Usage Guide REPL table missing entries
+(:history, :tokenizers, :3d reset, the :disp(expr) call form,
+four long-form aliases) and several undocumented behaviors
+(--help only worked on one surface; :describe rejected colon
+spellings; unknown colon lines silently evaluated). Resolved in
+the sw-mlpl repo across commits 84ac3271..5417f229: the table is
+now PINNED to the runtime command registry by
+`usage_table_tests` (drift fails the build), --help is exhaustive
+over every command, and the colon-forms trichotomy is documented
+in the Usage Guide with a matching glossary entry.
