@@ -6,6 +6,7 @@ The demos are executable documentation. In the browser, each is paired with an i
 
 | Family | Examples and concepts |
 |---|---|
+| Data forge | Rejection sampling / best-of-N, graph multi-hop task generation with held-out regions, arithmetic curriculum with the interference lesson |
 | Language foundations | Basics, computation, matrix operations, APL2 structure, loop-avoidance (Thinking in Arrays: data loops vanish, time recurrences survive, scans absorb the associative borderline), errors, lenses |
 | Classical ML | Logistic/softmax classification, k-means, PCA, kNN, Gaussian Naive Bayes |
 | Neural networks | Tiny MLP, moons/circles MLP, gradient flow, architecture diagrams |
