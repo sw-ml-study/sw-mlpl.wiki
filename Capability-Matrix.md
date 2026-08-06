@@ -21,6 +21,9 @@
 | Typed test events (`test_event_sink`/`emit_test_event`) + host transport | Yes, response array | Yes, `--test-events` JSONL | Yes | Yes |
 | `expunge` / `:erase` name removal | Yes | Yes | Yes | Yes |
 | Header staleness badge (current / update-reload / unknown-offline) | Yes | n/a | n/a | n/a |
+| `global_set` explicit workspace writes | Yes | Yes | Yes | Yes |
+| Sandboxed fs API (`fs_walk`/`read_text`/`write_text`/`remove_path`) | No, err value | Yes, `--source-dir` sandbox | Yes | Yes |
+| `run_script` fresh-env execution + exit interception | No, err value | Yes | Yes | Yes |
 | `load_preloaded` | Yes | Yes | Yes | Yes |
 | Trace export to disk | No | Yes | Yes | Yes |
 | BPE and byte tokenization | Yes | Yes | Yes | Yes |
