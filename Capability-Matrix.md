@@ -14,6 +14,7 @@
 | Tiny/tutorial training | Yes, size-limited | Yes | Mixed by model path | Mixed by model path |
 | Inline visualization | Yes | No, artifact path | Via client/artifact | Via client/artifact |
 | Filesystem `load` | No | Yes, sandboxed | Yes, native host | Yes, native host |
+| Static `include` (script mode) | No, precise error | Yes, sandboxed under `--source-dir` | Yes, native host | Yes, native host |
 | `load_preloaded` | Yes | Yes | Yes | Yes |
 | Trace export to disk | No | Yes | Yes | Yes |
 | BPE and byte tokenization | Yes | Yes | Yes | Yes |
