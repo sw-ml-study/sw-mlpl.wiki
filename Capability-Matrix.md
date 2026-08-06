@@ -18,6 +18,7 @@
 | `@word` annotations + `@test` registry + reflection (`tests`, `test_info`, `annotations`) | Yes | Yes | Yes | Yes |
 | `bracket(setup, use, teardown)` guaranteed-finally | Yes | Yes | Yes | Yes |
 | `transpose_axes` dyadic transpose + blocked rank-3/4 `disp` | Yes | Yes | Yes | Yes |
+| Typed test events (`test_event_sink`/`emit_test_event`) + host transport | Yes, response array | Yes, `--test-events` JSONL | Yes | Yes |
 | `load_preloaded` | Yes | Yes | Yes | Yes |
 | Trace export to disk | No | Yes | Yes | Yes |
 | BPE and byte tokenization | Yes | Yes | Yes | Yes |
