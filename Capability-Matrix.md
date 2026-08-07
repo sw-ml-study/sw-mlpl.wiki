@@ -28,6 +28,7 @@
 | `parse_json` + multi-line argument lists | Yes | Yes | Yes | Yes |
 | Provenance badge v2 (running vs served vs repo; deploy-pending state) | Yes | n/a | n/a | n/a |
 | Partial application + applicative `call` (the combinator birds) | Yes | Yes | Yes | Yes |
+| Fixed-point combinator via partials (Y / recursion without a name) | Yes | Yes | Yes | Yes |
 | `load_preloaded` | Yes | Yes | Yes | Yes |
 | Trace export to disk | No | Yes | Yes | Yes |
 | BPE and byte tokenization | Yes | Yes | Yes | Yes |
