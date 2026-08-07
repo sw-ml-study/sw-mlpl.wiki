@@ -25,6 +25,7 @@
 | Sandboxed fs API (`fs_walk`/`read_text`/`write_text`/`remove_path`) | No, err value | Yes, `--source-dir` sandbox | Yes | Yes |
 | `run_script` fresh-env execution + exit interception | No, err value | Yes | Yes | Yes |
 | Higher-order quartet (`each`/`table`/`atop`/`over`) | Yes | Yes | Yes | Yes |
+| `parse_json` + multi-line argument lists | Yes | Yes | Yes | Yes |
 | `load_preloaded` | Yes | Yes | Yes | Yes |
 | Trace export to disk | No | Yes | Yes | Yes |
 | BPE and byte tokenization | Yes | Yes | Yes | Yes |
