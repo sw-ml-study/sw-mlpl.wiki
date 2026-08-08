@@ -33,6 +33,7 @@
 | JSON codec (parse_json / to_json, deterministic round trip) | Yes | Yes | Yes | Yes |
 | Root value-kind detection (type_of) | Yes | Yes | Yes | Yes |
 | Raw-byte file I/O (read_bytes / write_bytes, sandboxed) | Yes | No (no sandbox) | Yes | Yes |
+| Crash-safe write (write_atomic, temp + rename) | Yes | No (no sandbox) | Yes | Yes |
 | Provenance badge v2 (running vs served vs repo; deploy-pending state) | Yes | n/a | n/a | n/a |
 | Partial application + applicative `call` (the combinator birds) | Yes | Yes | Yes | Yes |
 | Fixed-point combinator via partials (Y / recursion without a name) | Yes | Yes | Yes | Yes |
