@@ -40,6 +40,7 @@
 | Bounded file I/O (read_bytes offset/length, file_size) | Yes | No (no sandbox) | Yes | Yes |
 | Decode element cap (parse_json / parse_toml max_elements) | Yes | Yes | Yes | Yes |
 | Record key enumeration (record_keys) + JSON duplicate-key rejection | Yes | Yes | Yes | Yes |
+| Tagged $mlpl envelope: lossless rank>=2 / Result JSON round trip | Yes | Yes | Yes | Yes |
 | Provenance badge v2 (running vs served vs repo; deploy-pending state) | Yes | n/a | n/a | n/a |
 | Partial application + applicative `call` (the combinator birds) | Yes | Yes | Yes | Yes |
 | Fixed-point combinator via partials (Y / recursion without a name) | Yes | Yes | Yes | Yes |
