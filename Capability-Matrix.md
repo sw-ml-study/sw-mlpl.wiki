@@ -39,6 +39,7 @@
 | Result round trip (to_json/to_toml + parse {results:1}) | Yes | Yes | Yes | Yes |
 | Bounded file I/O (read_bytes offset/length, file_size) | Yes | No (no sandbox) | Yes | Yes |
 | Decode element cap (parse_json / parse_toml max_elements) | Yes | Yes | Yes | Yes |
+| Record key enumeration (record_keys) + JSON duplicate-key rejection | Yes | Yes | Yes | Yes |
 | Provenance badge v2 (running vs served vs repo; deploy-pending state) | Yes | n/a | n/a | n/a |
 | Partial application + applicative `call` (the combinator birds) | Yes | Yes | Yes | Yes |
 | Fixed-point combinator via partials (Y / recursion without a name) | Yes | Yes | Yes | Yes |
