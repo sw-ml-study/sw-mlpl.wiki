@@ -26,6 +26,7 @@
 | `run_script` fresh-env execution + exit interception | No, err value | Yes | Yes | Yes |
 | Higher-order quartet (`each`/`table`/`atop`/`over`) | Yes | Yes | Yes | Yes |
 | `parse_json` + multi-line argument lists | Yes | Yes | Yes | Yes |
+| `clock_ms` monotonic benchmark clock | No, not a browser builtin | Yes | Yes | Yes |
 | Provenance badge v2 (running vs served vs repo; deploy-pending state) | Yes | n/a | n/a | n/a |
 | Partial application + applicative `call` (the combinator birds) | Yes | Yes | Yes | Yes |
 | Fixed-point combinator via partials (Y / recursion without a name) | Yes | Yes | Yes | Yes |
