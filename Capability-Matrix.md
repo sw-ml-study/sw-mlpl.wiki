@@ -30,6 +30,7 @@
 | Fixed-width bit ops (band/bor/bxor/bnot/popcount/shl/shr/bmask/bits/from_bits) | Yes | Yes | Yes | Yes |
 | KV-cache generation (gen_state/gen_logits/gen_append/gen_clone/gen_reset/gen_stats) | Yes | Yes | Yes | Yes |
 | Exception-free record access (has_field / record_get) | Yes | Yes | Yes | Yes |
+| JSON codec (parse_json / to_json, deterministic round trip) | Yes | Yes | Yes | Yes |
 | Provenance badge v2 (running vs served vs repo; deploy-pending state) | Yes | n/a | n/a | n/a |
 | Partial application + applicative `call` (the combinator birds) | Yes | Yes | Yes | Yes |
 | Fixed-point combinator via partials (Y / recursion without a name) | Yes | Yes | Yes | Yes |
