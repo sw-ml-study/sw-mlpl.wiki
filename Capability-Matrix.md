@@ -40,6 +40,7 @@
 | Bounded file I/O (read_bytes offset/length, file_size) | Yes | No (no sandbox) | Yes | Yes |
 | Incremental byte sink (append_bytes, bounded output) | Yes | No (no sandbox) | Yes | Yes |
 | Non-seekable byte sink (write_stdout, pipes/stdout) | Yes | No (no stdout) | Yes (server stdout) | n/a |
+| Native extension registry (static provider, ns:fn invoke, help) | Yes | No (follow-up) | No (not in wasm) | Yes | n/a |
 | Decode element cap (parse_json / parse_toml max_elements) | Yes | Yes | Yes | Yes |
 | Record key enumeration (record_keys) + JSON duplicate-key rejection | Yes | Yes | Yes | Yes |
 | Tagged $mlpl envelope: lossless rank>=2 / Result JSON round trip | Yes | Yes | Yes | Yes |
