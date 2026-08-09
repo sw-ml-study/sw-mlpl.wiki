@@ -41,6 +41,7 @@
 | Incremental byte sink (append_bytes, bounded output) | Yes | No (no sandbox) | Yes | Yes |
 | Non-seekable byte sink (write_stdout, pipes/stdout) | Yes | No (no stdout) | Yes (server stdout) | n/a |
 | Native extension registry (static provider, ns:fn invoke, help) | Yes | No (follow-up) | No (not in wasm) | Yes | n/a |
+| Typed-native binary codec (to_native / parse_native, lossless round trip) | Yes | No (follow-up) | Yes | Yes | n/a |
 | Decode element cap (parse_json / parse_toml max_elements) | Yes | Yes | Yes | Yes |
 | Record key enumeration (record_keys) + JSON duplicate-key rejection | Yes | Yes | Yes | Yes |
 | Tagged $mlpl envelope: lossless rank>=2 / Result JSON round trip | Yes | Yes | Yes | Yes |
