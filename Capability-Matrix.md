@@ -38,6 +38,7 @@
 | Decode limits (parse_json / parse_toml max_depth + max_bytes) | Yes | Yes | Yes | Yes |
 | Result round trip (to_json/to_toml + parse {results:1}) | Yes | Yes | Yes | Yes |
 | Bounded file I/O (read_bytes offset/length, file_size) | Yes | No (no sandbox) | Yes | Yes |
+| Incremental byte sink (append_bytes, bounded output) | Yes | No (no sandbox) | Yes | Yes |
 | Decode element cap (parse_json / parse_toml max_elements) | Yes | Yes | Yes | Yes |
 | Record key enumeration (record_keys) + JSON duplicate-key rejection | Yes | Yes | Yes | Yes |
 | Tagged $mlpl envelope: lossless rank>=2 / Result JSON round trip | Yes | Yes | Yes | Yes |
