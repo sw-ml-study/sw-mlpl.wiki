@@ -297,3 +297,13 @@ interpreter with the same `namespace:function` spelling (scalar
 values; arrays/handles and dynamic loading remain out of scope).
 Added a matching Capability Matrix row so the matrix and the
 shipped surface agree.
+
+### E-025: MLPB codec gained a v2 integrity checksum (RESOLVED 2026-08-09)
+
+The Capability Matrix described the typed-native binary codec
+without integrity checking. `to_native` now emits MLPB v2, which
+appends a CRC32 (little-endian u32) over the payload; `parse_native`
+verifies it and rejects a corrupted payload that would otherwise
+decode as a valid-but-wrong value. Reads remain backward
+compatible: a v1 buffer (no checksum) still decodes. Updated the
+matrix row to note the v2 CRC32 integrity and v1 read support.
