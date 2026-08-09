@@ -285,3 +285,15 @@ now PINNED to the runtime command registry by
 `usage_table_tests` (drift fails the build), --help is exhaustive
 over every command, and the colon-forms trichotomy is documented
 in the Usage Guide with a matching glossary entry.
+
+### E-024: Capability Matrix lacked the extension C-ABI adapter (RESOLVED 2026-08-09)
+
+The Capability Matrix listed the native extension registry only
+for safe-Rust static providers. sw-mlpl now also accepts a
+`#[repr(C)]` provider descriptor: a statically linked provider
+whose C entry returns an `ExtensionDescriptorV1` registers via
+`register_c_extension`, and its functions dispatch through the
+interpreter with the same `namespace:function` spelling (scalar
+values; arrays/handles and dynamic loading remain out of scope).
+Added a matching Capability Matrix row so the matrix and the
+shipped surface agree.
