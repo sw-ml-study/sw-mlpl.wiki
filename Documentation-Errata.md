@@ -41,6 +41,7 @@ The source repository moved again after the E-001 through E-012 repair. These ar
 | E-020 glossary builtin coverage gaps | Medium | **Resolved (2026-08-02, `b4fa5acf`)** | Missing entries were added for 13 catalog names, and a test now requires every documented builtin to be mentioned in `docs/glossary.md` |
 | E-021 glossary concept gaps | Medium | **Resolved (2026-08-02, `775c4eb2`)** | Sixteen project-vocabulary concepts were added, including ICRL, MTP, mHC, test-time compute, reasoning architectures, energy models, and world models |
 | E-022 README accuracy after documentation sweep | High | Open | README still contains a deprecated `iota` example, old `apps/mlpl-web` path, root-incompatible Cargo examples, development-status prose, and contradictory count policy; details below |
+| E-023 undocumented `svg()` types + broken `+` concat example | Medium | **Resolved (2026-08-12)** | Downstream report: six `svg()` render types shipped but were absent from `docs/lang-reference.md` -- `scatter3d`, `plotly3d`, `heatmap_grid`, `life`, `waffle`, `attention_overlay`. All six are now documented (shapes verified against `components/viz/crates/mlpl-viz/src/svg.rs` and each renderer), and the `svg(data, type, aux)` row now names the 3-argument types that read `aux`. Same fix: a control-flow example used `"hello " + name`, which does not run (`+` is not string concatenation); rewritten to `str_concat("hello ", name)` |
 
 ### Documentation-error pattern
 
@@ -248,7 +249,7 @@ At this snapshot, mHC is planned soon. It should be clearly listed in a current 
 
 ### E-012: README backend-roadmap section is stale
 
-**Severity: Medium.** The README groups `using-mlx.md` and `using-cuda.md` under “forward-looking, not yet shipped,” despite MLX having shipped long ago and the current CUDA vertical slice being implemented. `using-ollama.md` is similarly framed by an older Saga-19 status even though `llm_call` and `:ask` work exist in native paths.
+**Severity: Medium.** The README groups `using-mlx.md` and `using-cuda.md` under "forward-looking, not yet shipped," despite MLX having shipped long ago and the current CUDA vertical slice being implemented. `using-ollama.md` is similarly framed by an older Saga-19 status even though `llm_call` and `:ask` work exist in native paths.
 
 ## Original maintenance recommendations and current remainder
 
