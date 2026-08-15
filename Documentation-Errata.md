@@ -299,6 +299,16 @@ values; arrays/handles and dynamic loading remain out of scope).
 Added a matching Capability Matrix row so the matrix and the
 shipped surface agree.
 
+**UPDATE (2026-08-15):** the C-ABI boundary value set has since
+extended well beyond scalars. It now also crosses dense row-major
+`f64` arrays (rank 1..=8) in BOTH directions, opaque native handles
+(a provider-issued resource reference passed by value, mint-on-return
+and provider-validated -- MLPL cannot forge one), and structured
+record returns (named fields, nesting freely -- a record of records
+is a returned row batch). Static linking only; `dlopen` dynamic
+loading and the native-window event loop remain separate follow-up
+sagas. Source of truth: `docs/companion-demo-extensions.md`.
+
 ### E-025: MLPB codec gained a v2 integrity checksum (RESOLVED 2026-08-09)
 
 The Capability Matrix described the typed-native binary codec
