@@ -318,3 +318,18 @@ verifies it and rejects a corrupted payload that would otherwise
 decode as a valid-but-wrong value. Reads remain backward
 compatible: a v1 buffer (no checksum) still decodes. Updated the
 matrix row to note the v2 CRC32 integrity and v1 read support.
+
+### E-026: native extension event loop and ports shipped (RESOLVED 2026-08-15)
+
+The Capability Matrix and extension docs described only the scalar/
+array/handle/record data boundary. sw-MLPL now also ships the
+interactive event-loop surface: an opaque `Port` (share-nothing
+command/event channels), `on`/`off`/`run` handler dispatch, bounded
+`port_poll(port, limit)`, and the parked-main launch inversion (the
+interpreter runs on a worker while a native window's event loop owns
+the main thread). A native provider plugs in as the Rust UI-host
+closure. The interpreted interactive native-3D app runs on these
+primitives. Source of truth: `docs/ports-and-applets.md` and
+`docs/extensions-event-loop-design.md`. Compiling such an applet to a
+native binary is a separate, not-yet-shipped effort
+(`extensions-compiler-parity`, B2).
