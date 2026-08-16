@@ -42,6 +42,7 @@
 | Non-seekable byte sink (write_stdout, pipes/stdout) | Yes | No (no stdout) | Yes (server stdout) | n/a |
 | Native extension registry (static provider, ns:fn invoke, help) | Yes | No (follow-up) | No (not in wasm) | Yes | n/a |
 | Native extension C-ABI adapter (register a `#[repr(C)]` provider descriptor; scalar values) | Yes | No (not in wasm) | No (not in wasm) | Yes | n/a |
+| Dynamic extension loading (`load_extension`, `MLPL_EXTENSION_PATH`, cdylib `dlopen`; arrays/records/handles across the boundary) | Yes | No (not in wasm) | No (not in wasm) | Yes | n/a |
 | Typed-native binary codec (to_native / parse_native, lossless round trip; MLPB v2 CRC32 integrity, reads v1) | Yes | No (follow-up) | Yes | Yes | n/a |
 | Decode element cap (parse_json / parse_toml max_elements) | Yes | Yes | Yes | Yes |
 | Record key enumeration (record_keys) + JSON duplicate-key rejection | Yes | Yes | Yes | Yes |

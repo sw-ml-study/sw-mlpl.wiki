@@ -333,3 +333,24 @@ primitives. Source of truth: `docs/ports-and-applets.md` and
 `docs/extensions-event-loop-design.md`. Compiling such an applet to a
 native binary is a separate, not-yet-shipped effort
 (`extensions-compiler-parity`, B2).
+
+### E-027: dynamic extension loading shipped (RESOLVED 2026-08-16)
+
+The Capability Matrix and extension docs described native extensions as
+statically linked only (`dlopen` dynamic loading listed as a later
+saga). sw-MLPL now ships dynamic loading for the interpreter: a provider
+builds as a `cdylib` exporting `sw_mlpl_extension_v1`, and the loader
+`dlopen`s it, validates the entry (`abi_version` / `struct_size`),
+registers it through the same C descriptor ABI as a static provider, and
+holds the library handle for the process (v1 never unloads).
+`MLPL_EXTENSION_PATH` (colon-separated directories) resolves a logical
+name to `lib<name>.dylib`/`.so`; the `load_extension(name_or_path)`
+builtin triggers it from MLPL and returns the extension's namespace; the
+full value boundary (arrays / records / strings / errors / handles)
+crosses `dlopen` unchanged. Native-only -- `libloading` has no wasm
+backend, so the browser playground omits the builtin. Source of truth:
+`docs/lang-reference.md` (Native Extensions) and
+`docs/extensions-dynamic-load-design.md`. The small COMPILED app that
+`dlopen`s an extension still needs the compiler follow-on
+(`extensions-compiler-parity`, B2); a manifest / trust resolver and
+`dlclose` / unload remain later sagas.
