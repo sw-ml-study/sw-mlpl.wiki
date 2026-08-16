@@ -38,6 +38,7 @@
 | Decode limits (parse_json / parse_toml max_depth + max_bytes) | Yes | Yes | Yes | Yes |
 | Result round trip (to_json/to_toml + parse {results:1}) | Yes | Yes | Yes | Yes |
 | Bounded file I/O (read_bytes offset/length, file_size) | Yes | No (no sandbox) | Yes | Yes |
+| File metadata (file_metadata: kind/size/modified_unix_ms, exact UTC Unix-ms mtime, sandboxed) | Yes | No (no sandbox) | Yes | Yes |
 | Incremental byte sink (append_bytes, bounded output) | Yes | No (no sandbox) | Yes | Yes |
 | Non-seekable byte sink (write_stdout, pipes/stdout) | Yes | No (no stdout) | Yes (server stdout) | n/a |
 | Native extension registry (static provider, ns:fn invoke, help) | Yes | No (follow-up) | No (not in wasm) | Yes | n/a |

@@ -354,3 +354,21 @@ backend, so the browser playground omits the builtin. Source of truth:
 `dlopen`s an extension still needs the compiler follow-on
 (`extensions-compiler-parity`, B2); a manifest / trust resolver and
 `dlclose` / unload remain later sagas.
+
+### E-028: confined file modification time shipped (RESOLVED 2026-08-16)
+
+The Capability Matrix and filesystem docs exposed byte reads +
+`file_size` but no modification timestamp, so native file-selection
+applications (../demo-extensions' Model Atlas picker, ../demo-file-
+processing's date demos) had to label modification time unavailable.
+sw-MLPL now ships `file_metadata(path) -> ok({kind, size,
+modified_unix_ms}) / err`: `kind` is "file"/"dir"/"other", `size` is
+the byte length, and `modified_unix_ms` is the file's last-MODIFIED
+time as an exact UTC Unix-millisecond integer. It reports the
+modification time only -- never access time, creation/birth time, local
+time, or the current clock -- and a platform with no modification time
+is an `err`, never a silent 0. Same sandbox root + symlink-escape
+confinement as `file_size`. Interpreter-only for now (the compile-to-
+Rust lowering is a queued follow-on). Source of truth:
+`docs/lang-reference.md` (filesystem table) and `docs/glossary.md`
+(`file_metadata`).
