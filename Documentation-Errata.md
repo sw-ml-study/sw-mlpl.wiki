@@ -372,3 +372,23 @@ confinement as `file_size`. Interpreter-only for now (the compile-to-
 Rust lowering is a queued follow-on). Source of truth:
 `docs/lang-reference.md` (filesystem table) and `docs/glossary.md`
 (`file_metadata`).
+
+### E-029: compiler process semantics + pristine stdout (RESOLVED 2026-08-16)
+
+The compile-to-Rust path (`mlpl-build`) previously did not lower the
+process builtins, and its generated `main` always echoed the final
+value -- appending a spurious `ok(N)` text line after binary
+`write_stdout` output, and giving a final `err` the wrong (zero) exit
+code. Now `print`, `eprint`, `exit`, and `read_stdin` lower
+(single-argument `print`/`eprint`; `read_stdin` reads piped input,
+blocking for EOF like `cat`), and a compiled binary's stdout is
+PRISTINE: a runtime `finish_program` echoes only a plain (non-Result)
+final value, so `write_stdout(bytes)` emits exactly the bytes; a final
+`err(msg)` prints `msg` to stderr and exits 1; a final `ok(...)` is
+suppressed (render a Result with `disp(...)` to show it). This is a
+deliberate, documented divergence from the interpreter's `-f` script
+echo (which prints every non-error final value); cross-mode parity is a
+queued optional follow-on. `if`/`while` already lower; `for` /
+`repeat` / `break` / `continue` remain the open control-flow rung.
+Source of truth: `docs/lang-reference.md` (Scripting -> "Compiled
+programs and stdout") and `docs/future-sagas-queue.md`.
