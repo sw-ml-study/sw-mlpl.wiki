@@ -235,7 +235,7 @@ It remains useful as historical release context but should not be used alone to 
 - Engram Hash, Learnable Phrase Memory, and Tiny LM + Engram demos.
 - Completed E1-E3 records.
 
-The correction is not “Engram is finished.” The [Engram saga plan](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/engram-sagas-plan.md) is a multi-stage E1-E10 effort. E4 persistent GPU tensors is active, with MLX, import/retrofit, large-model, checkpoint/scaling, and CUDA phases still ahead.
+The correction is not "Engram is finished." The [Engram saga plan](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/engram-sagas-plan.md) is a multi-stage E1-E10 effort. E4 persistent GPU tensors is active, with MLX, import/retrofit, large-model, checkpoint/scaling, and CUDA phases still ahead.
 
 ### E-010: mHC needs an explicit planned-soon status
 
@@ -392,3 +392,21 @@ queued optional follow-on. `if`/`while` already lower; `for` /
 `repeat` / `break` / `continue` remain the open control-flow rung.
 Source of truth: `docs/lang-reference.md` (Scripting -> "Compiled
 programs and stdout") and `docs/future-sagas-queue.md`.
+
+### E-030: bounded incremental stdin, interpreter + compiler parity (RESOLVED 2026-08-18)
+
+`read_stdin()` reads all of stdin to EOF -- there was no way to
+consume a stream in bounded memory, and no incremental stdin source in
+compiled binaries at all. Now `read_stdin_chunk(max_bytes)` ships on
+BOTH surfaces with identical byte / EOF / validation / error
+semantics: one call reads up to `max_bytes` bytes and returns
+`ok({bytes, eof})`, where `bytes` is a rank-1 array of the byte values
+read and `eof` is `1` only on the terminal empty read (`0` for any
+non-empty chunk). Short non-empty chunks are normal; calls after EOF
+stay `{bytes: [], eof: 1}`. `max_bytes` must be a positive integer,
+validated before any byte is consumed, so a bad budget is a clean
+`err`. A compiled filter can `chunk = read_stdin_chunk(n)?` and fold
+`chunk.bytes` until `chunk.eof` to process an arbitrarily large stream
+in constant memory. Source of truth: `docs/lang-reference.md`
+(filesystem table + "Compiled programs and stdout") and
+`docs/glossary.md` ("Stdin reading").
