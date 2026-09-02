@@ -5,6 +5,9 @@
 | Capability | Browser-only | Native CPU | Apple MLX | NVIDIA CUDA |
 |---|---:|---:|---:|---:|
 | Core language and arrays | Yes | Yes | Yes | Yes |
+| Infix comparisons (`<`, `>`, `<=`, `>=`, `==`, `!=`) | Yes | Yes | Yes | Yes |
+| Direct vector indexing (`at`) + length-one array broadcasting | Yes | Yes | Yes | Yes |
+| Namespace-qualified first-class references + partial application | Yes | Yes | Yes | Yes |
 | Named axes and structured shape errors | Yes | Yes | Yes | Yes |
 | Model DSL | Yes | Yes | Yes | Yes |
 | CPU autograd and optimizers | Yes | Yes | Fallback | Fallback |
@@ -27,6 +30,7 @@
 | Higher-order quartet (`each`/`table`/`atop`/`over`) | Yes | Yes | Yes | Yes |
 | `parse_json` + multi-line argument lists | Yes | Yes | Yes | Yes |
 | `clock_ms` monotonic benchmark clock | No, not a browser builtin | Yes | Yes | Yes |
+| Structural SVG dataflow renderer | Yes, inline | Yes, artifact | Yes, artifact/client | Yes, artifact/client |
 | Fixed-width bit ops (band/bor/bxor/bnot/popcount/shl/shr/bmask/bits/from_bits) | Yes | Yes | Yes | Yes |
 | KV-cache generation (gen_state/gen_logits/gen_append/gen_clone/gen_reset/gen_stats) | Yes | Yes | Yes | Yes |
 | Exception-free record access (has_field / record_get) | Yes | Yes | Yes | Yes |
@@ -40,11 +44,13 @@
 | Bounded file I/O (read_bytes offset/length, file_size) | Yes | No (no sandbox) | Yes | Yes |
 | File metadata (file_metadata: kind/size/modified_unix_ms, exact UTC Unix-ms mtime, sandboxed) | Yes | No (no sandbox) | Yes | Yes |
 | Incremental byte sink (append_bytes, bounded output) | Yes | No (no sandbox) | Yes | Yes |
+| Bounded incremental stdin (`read_stdin_chunk`) | No | Yes | Yes | Yes |
 | Non-seekable byte sink (write_stdout, pipes/stdout) | Yes | No (no stdout) | Yes (server stdout) | n/a |
-| Native extension registry (static provider, ns:fn invoke, help) | Yes | No (follow-up) | No (not in wasm) | Yes | n/a |
-| Native extension C-ABI adapter (register a `#[repr(C)]` provider descriptor; scalar values) | Yes | No (not in wasm) | No (not in wasm) | Yes | n/a |
-| Dynamic extension loading (`load_extension`, `MLPL_EXTENSION_PATH`, cdylib `dlopen`; arrays/records/handles across the boundary) | Yes | No (not in wasm) | No (not in wasm) | Yes | n/a |
-| Typed-native binary codec (to_native / parse_native, lossless round trip; MLPB v2 CRC32 integrity, reads v1) | Yes | No (follow-up) | Yes | Yes | n/a |
+| Native extension registry (static provider, namespaced invoke/help) | No | Yes | Yes | Yes |
+| Native extension C-ABI adapter (scalars/arrays/records/handles) | No | Yes | Yes | Yes |
+| Dynamic extension loading (`load_extension`, `MLPL_EXTENSION_PATH`, cdylib `dlopen`) | No | Yes | Yes | Yes |
+| Ports, bounded event delivery, and host-driven applet loop | No | Yes | Yes | Yes |
+| Typed-native binary codec (to_native / parse_native, lossless round trip; MLPB v2 CRC32 integrity, reads v1) | Yes | Yes | Yes | Yes |
 | Decode element cap (parse_json / parse_toml max_elements) | Yes | Yes | Yes | Yes |
 | Record key enumeration (record_keys) + JSON duplicate-key rejection | Yes | Yes | Yes | Yes |
 | Tagged $mlpl envelope: lossless rank>=2 / Result JSON round trip | Yes | Yes | Yes | Yes |

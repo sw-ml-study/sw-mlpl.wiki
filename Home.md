@@ -53,3 +53,9 @@ flowchart LR
 ## Link conventions
 
 Links such as [Use Cases](Use-Cases) navigate within this wiki. Links such as [the repository README](https://github.com/sw-ml-study/sw-mlpl/blob/main/README.md) and [the language reference](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/lang-reference.md) open Markdown or text files in the `sw-mlpl` source repository. This distinction is used throughout the wiki.
+
+## What's new and what surrounds the core
+
+The [Recent Changes](Recent-Changes) page summarizes user-visible additions from 2026-08-04 through 2026-09-02, including the expanded compiler subset, native extensions and ports, file/stream tooling, compact syntax, and structural dataflow visualization.
+
+The [Companion Repositories](Companion-Repositories) page maps the adjacent executable curricula, utilities, native extensions, reusable MLPL libraries, and the `emufpga` Serial Parameter Machine research project.

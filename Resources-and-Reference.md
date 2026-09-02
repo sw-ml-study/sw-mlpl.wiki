@@ -2,6 +2,8 @@
 
 This page separates wiki navigation from source-repository documents. Wiki pages give a curated current overview; repository links open the actual Markdown, text, code, demos, contracts, or generated artifacts in `sw-mlpl`.
 
+For a dated summary of the latest development window, see [Recent Changes](Recent-Changes). For independently maintained curricula, utilities, extensions, libraries, and hardware research, see [Companion Repositories](Companion-Repositories).
+
 ## Wiki map
 
 - [Home](Home)

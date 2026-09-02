@@ -19,5 +19,7 @@
 
 - [Architecture and Flows](Architecture-and-Flows)
 - [Demos and Learning Paths](Demos-and-Learning-Paths)
+- [Recent Changes](Recent-Changes)
+- [Companion Repositories](Companion-Repositories)
 - [Resources and Reference](Resources-and-Reference)
 - [Documentation Errata](Documentation-Errata)

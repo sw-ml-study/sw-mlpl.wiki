@@ -14,6 +14,8 @@ reduce_add(M, 1)
 
 Arithmetic is element-wise with scalar broadcasting. The language includes reshape, transpose, indexing, rotation, composition, reductions, matrix multiplication, math functions, comparisons, random generation, structural introspection, and the `running_sum` and `running_product` scan specializations.
 
+Length-one arrays broadcast like scalars, `at(v, i)` indexes a vector directly, and comparisons may use either builtin calls or the infix operators `<`, `>`, `<=`, `>=`, `==`, and `!=`.
+
 Named axes attach meaning to dimensions:
 
 ```mlpl
@@ -27,6 +29,8 @@ Shape and label mismatches become structured errors rather than unexplained down
 ## Functions, control flow, and structured data
 
 MLPL supports user functions, iteration, scoped constructs, conditional behavior, `try`/`catch`, Result propagation with `?`, and functional lenses for nested structures. APL2-inspired structure functions such as `depth`, `disp`, `size`, and `tally` make mixed and nested values inspectable.
+
+Functions are values: namespace-qualified references, partial application, and `call` support higher-order code. `each`, `table`, `atop`, and `over` provide common array-oriented mapping and composition patterns.
 
 ## Autograd and training
 
@@ -75,6 +79,8 @@ The runtime can tag values with semantic roles such as logits, probabilities, lo
 ## Visualization
 
 Primitive visualization types include scatter, line, bar, heatmap, decision boundaries, 3-D scatter, and specialized renderers. Higher-level helpers cover histograms, labeled scatter, loss curves, confusion matrices, model diagrams, Life animations, and 3-D or image-oriented views. Browser mode renders inline; CLI/server modes store or serve artifacts.
+
+`dataflow(nodes, edges)` produces structural SVG diagrams with group bands, quantitative edge widths, highlighting, recurrence back-edges, and label-aware spacing.
 
 ## Compilation and embedding
 

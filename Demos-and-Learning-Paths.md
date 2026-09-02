@@ -18,6 +18,7 @@ The demos are executable documentation. In the browser, each is paired with an i
 | Research ideas | Neural Thickets, perturbation, Engram conditional memory, feasibility estimation |
 | Simulation and games | Tic-tac-toe, minimax/self-play, Game of Life, pattern zoo, glider gun |
 | Visualization | Scatter, line, bar, heatmap, boundaries, 3-D, animated frames, model IR |
+| Structural diagrams | Dataflow graphs with groups, weighted/highlighted edges, recurrence back-edges, and an SPM pipeline example |
 | Integration | Remote MLX, connected GPU demos, LLM tool calls, analysis demo |
 
 ## Suggested learning route
@@ -54,3 +55,5 @@ The repository also publishes literate HTML for selected demonstrations and cont
 Browse the repository's [`demos` directory](https://github.com/sw-ml-study/sw-mlpl/tree/main/demos), [demo scripts guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/demos-scripts.md), [`examples/literate`](https://github.com/sw-ml-study/sw-mlpl/tree/main/examples/literate), and [published literate index](https://sw-ml-study.github.io/sw-mlpl/literate/).
 
 The Engram Hash, Learnable Phrase Memory, and Tiny LM + Engram demos cover addressing, trainable memory, and integration with an attention model. The **Thinking in Arrays** demo contrasts removable element-by-element data loops with legitimate time or recurrence loops, then shows how associative cases become `running_sum` or `running_product` expressions.
+
+For larger curricula and applications maintained outside the core repository, see [Companion Repositories](Companion-Repositories).
