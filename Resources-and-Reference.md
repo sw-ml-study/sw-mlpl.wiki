@@ -11,6 +11,7 @@ For a dated summary of the latest development window, see [Recent Changes](Recen
 - [Language Tour](Language-Tour)
 - [Use Cases](Use-Cases)
 - [Execution Surfaces](Execution-Surfaces)
+- [User Interfaces and Visualization](User-Interfaces-and-Visualization)
 - [Capability Matrix](Capability-Matrix)
 - [Browser and WASM](Browser-and-WASM)
 - [Native CPU](Native-CPU)

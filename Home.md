@@ -2,6 +2,10 @@
 
 sw-MLPL is Software Wrighter's Machine Learning Programming Language: a Rust-first, APL-inspired array and tensor language for learning, experimentation, visualization, and small-model training. It combines a language, a browser playground, native command-line tools, accelerator backends, worked demos, tutorials, and an inspectable runtime.
 
+Programs can be explored in the CLI REPL, run as scripts, embedded in Rust, or—within the supported compiler subset—lowered to standalone native binaries that do not ship the parser or interpreter. See the [native compilation overview](Native-CPU#compilation-path) and detailed [compiler guide](https://github.com/sw-ml-study/sw-mlpl/blob/main/docs/compiler-guide.md).
+
+MLPL also offers several presentation choices: terminal output, SVG/HTML/image artifacts, an inline browser/WASM interface, a browser connected to native compute, and extension-driven native graphics and application loops. [User Interfaces and Visualization](User-Interfaces-and-Visualization) compares these options.
+
 [Try the browser playground](https://sw-ml-study.github.io/sw-mlpl/) with no installation, or begin with [Getting Started](Getting-Started).
 
 ```mermaid
@@ -45,6 +49,8 @@ flowchart LR
 | Use an Apple Silicon GPU | [Apple Silicon and MLX](Apple-Silicon-and-MLX) |
 | Use an NVIDIA GPU | [NVIDIA and CUDA](NVIDIA-and-CUDA) |
 | Connect a browser to native compute | [Server and Remote Execution](Server-and-Remote-Execution) |
+| Compare CLI, browser, SVG, and native graphics | [User Interfaces and Visualization](User-Interfaces-and-Visualization) |
+| Compile a supported program to a native binary | [Native CPU — Compilation path](Native-CPU#compilation-path) |
 | Understand the implementation | [Architecture and Flows](Architecture-and-Flows) |
 | Browse demos and teaching material | [Demos and Learning Paths](Demos-and-Learning-Paths) |
 | Find source documents and code | [Resources and Reference](Resources-and-Reference) |

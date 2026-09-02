@@ -5,6 +5,7 @@
 - [Language Tour](Language-Tour)
 - [Use Cases](Use-Cases)
 - [Execution Surfaces](Execution-Surfaces)
+- [User Interfaces and Visualization](User-Interfaces-and-Visualization)
 - [Capability Matrix](Capability-Matrix)
 
 ### Platforms

@@ -2,6 +2,8 @@
 
 MLPL is one language exposed through several clients and deployment shapes. A surface is how a user interacts; a backend is where computation happens.
 
+For a presentation-focused comparison of terminal output, native binaries, SVG and other artifacts, browser/WASM rendering, connected browsers, and extension-driven native graphics, see [User Interfaces and Visualization](User-Interfaces-and-Visualization).
+
 ```mermaid
 flowchart TD
     User[User] --> WebLocal[Browser playground]
