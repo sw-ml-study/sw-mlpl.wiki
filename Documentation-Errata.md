@@ -346,8 +346,11 @@ holds the library handle for the process (v1 never unloads).
 `MLPL_EXTENSION_PATH` (colon-separated directories) resolves a logical
 name to `lib<name>.dylib`/`.so`; the `load_extension(name_or_path)`
 builtin triggers it from MLPL and returns the extension's namespace; the
-full value boundary (arrays / records / strings / errors / handles)
-crosses `dlopen` unchanged. Native-only -- `libloading` has no wasm
+full data boundary (arrays / nested records / strings / packed bytes /
+handles) crosses `dlopen` unchanged. The original entry overstated this
+on 2026-08-16: provider record RETURNS worked then, but MLPL record and
+packed-byte ARGUMENTS were not marshaled until 2026-09-07. Native-only
+-- `libloading` has no wasm
 backend, so the browser playground omits the builtin. Source of truth:
 `docs/lang-reference.md` (Native Extensions) and
 `docs/extensions-dynamic-load-design.md`. The small COMPILED app that
