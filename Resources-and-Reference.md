@@ -12,6 +12,7 @@ For a dated summary of the latest development window, see [Recent Changes](Recen
 - [Use Cases](Use-Cases)
 - [Execution Surfaces](Execution-Surfaces)
 - [User Interfaces and Visualization](User-Interfaces-and-Visualization)
+- [Extension Demos and Native Loading](Extension-Demos-and-Native-Loading)
 - [Capability Matrix](Capability-Matrix)
 - [Browser and WASM](Browser-and-WASM)
 - [Native CPU](Native-CPU)

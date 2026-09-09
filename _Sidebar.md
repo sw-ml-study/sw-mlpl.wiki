@@ -6,6 +6,7 @@
 - [Use Cases](Use-Cases)
 - [Execution Surfaces](Execution-Surfaces)
 - [User Interfaces and Visualization](User-Interfaces-and-Visualization)
+- [Extension Demos and Native Loading](Extension-Demos-and-Native-Loading)
 - [Capability Matrix](Capability-Matrix)
 
 ### Platforms

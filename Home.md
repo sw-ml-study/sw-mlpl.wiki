@@ -6,6 +6,8 @@ Programs can be explored in the CLI REPL, run as scripts, embedded in Rust, orâ€
 
 MLPL also offers several presentation choices: terminal output, SVG/HTML/image artifacts, an inline browser/WASM interface, a browser connected to native compute, and extension-driven native graphics and application loops. [User Interfaces and Visualization](User-Interfaces-and-Visualization) compares these options.
 
+Native integrations use more than one launch model. TodoMVC dynamically loads HTTP and SQLite libraries, the HTTP client uses a statically registered provider, and the graphics demos run MLPL inside a native window host with an injected event `Port`. [Extension Demos and Native Loading](Extension-Demos-and-Native-Loading) shows where the libraries are built, how registration happens, and why a live demo fails when its required host setup is absent.
+
 [Try the browser playground](https://sw-ml-study.github.io/sw-mlpl/) with no installation, or begin with [Getting Started](Getting-Started).
 
 ```mermaid
@@ -50,6 +52,7 @@ flowchart LR
 | Use an NVIDIA GPU | [NVIDIA and CUDA](NVIDIA-and-CUDA) |
 | Connect a browser to native compute | [Server and Remote Execution](Server-and-Remote-Execution) |
 | Compare CLI, browser, SVG, and native graphics | [User Interfaces and Visualization](User-Interfaces-and-Visualization) |
+| Understand how extension demos load native code | [Extension Demos and Native Loading](Extension-Demos-and-Native-Loading) |
 | Compile a supported program to a native binary | [Native CPU â€” Compilation path](Native-CPU#compilation-path) |
 | Understand the implementation | [Architecture and Flows](Architecture-and-Flows) |
 | Browse demos and teaching material | [Demos and Learning Paths](Demos-and-Learning-Paths) |

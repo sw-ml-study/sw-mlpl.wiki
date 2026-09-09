@@ -19,7 +19,7 @@
 
 | Repository | What it demonstrates or extends |
 |---|---|
-| [demo-extensions](https://github.com/sw-ml-study/demo-extensions) | Independently built Rust extensions, the dynamic ABI/loader/SDK contract, retained native scenes and app loops, and interactive MLPL-owned applications. |
+| [demo-extensions](https://github.com/sw-ml-study/demo-extensions) | Dynamic and statically registered Rust providers, persistent TodoMVC, HTTP/SQLite integration, retained native scenes and app loops, and interactive MLPL-owned applications. See [how each demo loads or hosts native code](Extension-Demos-and-Native-Loading). |
 | [demo-file-processing](https://github.com/sw-ml-study/demo-file-processing) | Practical byte-oriented inspection, transformation, and bounded streaming, including workloads that exercise the native compiler path. |
 | [demo-memory](https://github.com/sw-ml-study/demo-memory) | Measured experiments connecting hash tables, caches, and filters to retrieval, sparse attention, and modern ML memory organization. |
 | [demo-ml-microscope](https://github.com/sw-ml-study/demo-ml-microscope) | Recorded timelines of named arrays, parameters, gradients, and metrics so learners can inspect algorithms without replacing them with framework calls. |

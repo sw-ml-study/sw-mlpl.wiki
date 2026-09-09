@@ -12,7 +12,7 @@ MLPL separates the program from the surface that presents it. The same language 
 | Browser playground | Browser WASM | REPL/editor UI and inline SVG, HTML, and 3-D views | Zero-install learning, demos, and small experiments |
 | Connected browser | `mlpl-serve` on a native host | Browser UI, streamed telemetry, and fetched artifacts | Browser ergonomics with native files, persistent sessions, CPU, MLX, or CUDA |
 | Connected terminal | `mlpl-serve` on a native host | Terminal client and streamed results | Remote or shared native computation without a browser |
-| Native extension application | MLPL evaluator plus a native host/provider | Retained native scenes, windows, input events, or another host-defined UI | Interactive applications whose platform UI should remain outside the core language |
+| Native hosted application | MLPL evaluator inside a purpose-built native host | Retained native scenes, windows, input events, or another host-defined UI | Interactive applications whose platform UI should remain outside the core language |
 
 These are presentation and deployment choices, not different MLPL dialects. Backend availability still depends on the build, host, and operation; see [Execution Surfaces](Execution-Surfaces) and the [Capability Matrix](Capability-Matrix).
 
@@ -59,11 +59,11 @@ Connected mode keeps the same browser interface but sends evaluation to `mlpl-se
 
 This is the usual choice when a browser is the desired UI but the workload or data belongs on a native workstation or remote accelerator. See [Server and Remote Execution](Server-and-Remote-Execution) for topology, persistence, cancellation, CORS, and authentication.
 
-## Native graphics and extension-owned applications
+## Native graphics and hosted applications
 
-Native graphics are intentionally an extension/host concern rather than a windowing toolkit built into the MLPL evaluator. The native extension boundary can exchange scalars, dense arrays, nested records, and opaque handles. Ports and bounded event delivery allow a host-owned application loop to deliver input and lifecycle events while MLPL owns domain logic, scene construction, and state transitions.
+Native graphics are intentionally a host concern rather than a windowing toolkit built into the MLPL evaluator. Ports and bounded event delivery allow a host-owned application loop to deliver input and lifecycle events while MLPL owns domain logic, scene construction, and state transitions.
 
-The [demo-extensions](https://github.com/sw-ml-study/demo-extensions) repository is the executable reference. It includes retained line/point scenes, stable-ID scene patches, camera and view updates, and interactive examples such as a wireframe cube, tic-tac-toe, Life, and an ML microscope. Those demonstrations prove an extensible route to native windows and application loops; they do not make a particular graphics framework part of the portable core language or the browser/WASM surface.
+The [demo-extensions](https://github.com/sw-ml-study/demo-extensions) repository is the executable reference. Its windowed demos run inside the purpose-built `mlpl-native3d-window` Rust host, which injects a `Port` and owns winit/wgpu; they do not dynamically load the separate headless `native3d` library. Other demos use actual dynamic loading or static descriptor registration. [Extension Demos and Native Loading](Extension-Demos-and-Native-Loading) explains each path and the expected failure mode in an extension-free interpreter.
 
 ## Choosing a surface
 
@@ -72,4 +72,4 @@ The [demo-extensions](https://github.com/sw-ml-study/demo-extensions) repository
 - Use scripts for repeatable command-line workflows and artifact generation.
 - Compile the supported subset when the deliverable should be a standalone native executable.
 - Use a connected browser when the UI belongs in the browser but evaluation belongs on a native or GPU host.
-- Use native extensions when the application needs native graphics, device APIs, persistent host objects, or a platform event loop.
+- Use native extensions for dynamically or statically registered native functions and objects. Use a purpose-built host when the application also needs native graphics or a platform main-thread event loop.
