@@ -12,9 +12,9 @@ transpose(M)
 reduce_add(M, 1)
 ```
 
-Arithmetic is element-wise with scalar broadcasting. The language includes reshape, transpose, indexing, rotation, composition, reductions, matrix multiplication, math functions, comparisons, random generation, structural introspection, and the `running_sum` and `running_product` scan specializations.
+Arithmetic is element-wise with NumPy-style trailing-axis broadcasting. The language includes reshape, transpose, indexing, rotation, composition, reductions, matrix multiplication, math functions, comparisons, random generation, structural introspection, and the `running_sum` and `running_product` scan specializations.
 
-Length-one arrays broadcast like scalars, `at(v, i)` indexes a vector directly, and comparisons may use either builtin calls or the infix operators `<`, `>`, `<=`, `>=`, `==`, and `!=`.
+Broadcasting follows the full NumPy / APL trailing-axis rule -- shapes align from the right and any missing or extent-1 axis stretches, so a length-one array broadcasts like a scalar and a lower-rank operand (e.g. a convolution kernel) meets the trailing axes of a higher-rank one. `at(v, i)` indexes a vector directly, and comparisons may use either builtin calls or the infix operators `<`, `>`, `<=`, `>=`, `==`, and `!=`.
 
 Named axes attach meaning to dimensions:
 

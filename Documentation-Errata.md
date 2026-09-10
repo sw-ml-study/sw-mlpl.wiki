@@ -413,3 +413,23 @@ validated before any byte is consumed, so a bad budget is a clean
 in constant memory. Source of truth: `docs/lang-reference.md`
 (filesystem table + "Compiled programs and stdout") and
 `docs/glossary.md` ("Stdin reading").
+
+## Capability-sync pass (2026-09-10)
+
+A pre-release accuracy sweep synced the docs to the CNN / autograd work
+(windows, general broadcasting, differentiable windows/reduce/flatten,
+trainable convolution). Findings, all fixed in the same pass:
+
+| Finding | Where | Status |
+|---|---|---|
+| "Broadcasting Rules" said arrays "must have the same shape" (contradicting the file's own trailing-axis prose) | `docs/lang-reference.md` | **Resolved** -- section rewritten to the general NumPy/APL trailing-axis rule (forward + backward) |
+| "MLPL does not ship a `conv2d` layer ... convolutional layers are not in MLPL" | `docs/glossary.md` CNN entry | **Resolved** -- `conv2d` ships; convolution is expressible (windows+reshape+matmul) and trainable end to end |
+| U-Net "needs `conv2d`" | `docs/glossary.md` | **Resolved** -- `conv2d` exists; only upsampling is missing |
+| `windows` / `flatten` / `reduce_add` not marked differentiable | lang-reference rows + grad list, glossary entries, `catalog_lang.toml` | **Resolved** -- differentiability notes added (windows backward = scatter-add; `:add` reductions differentiable full/axis/multi-axis) |
+| `pool2d` documented with a scalar `size`; it requires a `[kh, kw]` vector | `docs/lang-reference.md` | **Resolved** |
+| Broadcasting understated as scalar/length-one only | `README.md`, `docs/usage.md`, this wiki's `Language-Tour.md` + `Capability-Matrix.md` | **Resolved** -- described as full trailing-axis broadcasting |
+
+Known non-blocking gap (not an errata, recorded for accuracy): the
+multi-named reduce form is a comma-STRING (`reduce(:add, M, "c,ky,kx")`),
+not a string array (`["c","ky"]` -- MLPL has no string-array value). Use
+the comma-string or positional `[2,3,4]` form.

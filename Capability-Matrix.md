@@ -6,7 +6,7 @@
 |---|---:|---:|---:|---:|
 | Core language and arrays | Yes | Yes | Yes | Yes |
 | Infix comparisons (`<`, `>`, `<=`, `>=`, `==`, `!=`) | Yes | Yes | Yes | Yes |
-| Direct vector indexing (`at`) + length-one array broadcasting | Yes | Yes | Yes | Yes |
+| Direct vector indexing (`at`) + NumPy-style trailing-axis broadcasting | Yes | Yes | Yes | Yes |
 | Namespace-qualified first-class references + partial application | Yes | Yes | Yes | Yes |
 | Named axes and structured shape errors | Yes | Yes | Yes | Yes |
 | Model DSL | Yes | Yes | Yes | Yes |
