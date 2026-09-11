@@ -69,6 +69,8 @@
 | Session persistence and reattach | Connected client | Yes | Yes | Yes |
 | Compilation to Rust/native | Build elsewhere | Yes, subset | CPU target subset | CPU target subset |
 | Engram conditional memory | Yes, CPU | Yes, CPU | CPU execution | CPU execution |
+| Keyed row lookup (`select_rows(table, keys)`: categorical -> [N,C]) | Yes | Yes | Yes | Yes |
+| System-layout viz pipeline (columnar JSON -> geometry arrays -> viewer) | Yes, 2D via `svg` heatmap | Yes, drives native3d | Yes, drives native3d | Yes, drives native3d |
 
 ## Reading GPU claims correctly
 
