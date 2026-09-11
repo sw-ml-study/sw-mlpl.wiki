@@ -429,7 +429,12 @@ trainable convolution). Findings, all fixed in the same pass:
 | `pool2d` documented with a scalar `size`; it requires a `[kh, kw]` vector | `docs/lang-reference.md` | **Resolved** |
 | Broadcasting understated as scalar/length-one only | `README.md`, `docs/usage.md`, this wiki's `Language-Tour.md` + `Capability-Matrix.md` | **Resolved** -- described as full trailing-axis broadcasting |
 
-Known non-blocking gap (not an errata, recorded for accuracy): the
-multi-named reduce form is a comma-STRING (`reduce(:add, M, "c,ky,kx")`),
-not a string array (`["c","ky"]` -- MLPL has no string-array value). Use
-the comma-string or positional `[2,3,4]` form.
+Axis-naming unification (RESOLVED 2026-09-11): the earlier note here said
+the multi-named reduce form was a comma-STRING only, not a string array
+(`["c","ky"]`). That is no longer true. `label`, `relabel`,
+`reshape_labeled`, and the axis argument of `reduce`/`reduce_add` now accept
+a bracketed list of names, an equivalent comma-string, or a computed value
+interchangeably (via the shared `mlpl_axes::AxisSpec` / `axis_names_of`);
+`reduce` also takes positional `[2,3,4]`. The source docs
+(`docs/lang-reference.md`, `docs/glossary.md`) were corrected to match, and
+`docs/unifying-plan.md` records the design.
