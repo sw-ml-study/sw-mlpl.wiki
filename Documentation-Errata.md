@@ -438,3 +438,17 @@ interchangeably (via the shared `mlpl_axes::AxisSpec` / `axis_names_of`);
 `reduce` also takes positional `[2,3,4]`. The source docs
 (`docs/lang-reference.md`, `docs/glossary.md`) were corrected to match, and
 `docs/unifying-plan.md` records the design.
+
+## Capability-sync pass (2026-09-12, moe-microscope findings)
+
+Dogfooding the MoE educational demo (../moe-microscope) surfaced four
+capability/doc gaps in mlpl-repl 0.22.0, all resolved in the
+`moe-microscope-findings` saga (repo `docs/sw-mlpl-findings.md` is the
+resolved audit trail):
+
+| Finding | Where | Status |
+|---|---|---|
+| glossary "KL divergence" carried a banned roadmap/"Deferred" claim (a `kl_div` builtin "on the Module 11 roadmap") | `docs/glossary.md` | **Resolved** (`e1d693af`) -- rewritten to a present-tense working composition `reduce_add(P*(log P - log Q))`, differentiable through `grad` (gradient `-P/Q`); no builtin needed |
+| `gather_rows` not marked differentiable (was forward-only) | `docs/lang-reference.md` grad list + `gather_rows` row | **Resolved** (`e1d693af`) -- now differentiable wrt the table; backward is a scatter-ADD into the addressed rows |
+| user-defined functions could not be documented as usable inside `grad` | `docs/lang-reference.md` Autograd section | **Resolved** (`41faf626`) -- `u:` calls inline onto the grad tape; grad-op list names them |
+| `softmax(x)` one-arg form (eager vs tape parity) undocumented | source behavior + lang-reference | **Resolved** (`ae7ec747`) -- eager `softmax(x)` defaults to the last axis, matching the tape |
