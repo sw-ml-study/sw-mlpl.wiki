@@ -467,3 +467,20 @@ downstream rerun (repo `docs/sw-mlpl-findings.md`, "Follow-up batch 1"):
 A second downstream batch (F9-F15, "Follow-up batch 2" in the repo findings
 doc) is queued as `moe-microscope-followups-2` -- notably F10, a Rust panic in
 `sinusoidal_encoding` on the autograd tape, which must become a clean error.
+
+## Capability-sync pass (2026-09-12, moe-microscope follow-ups 2)
+
+The `moe-microscope-followups-2` saga resolved a second downstream batch (see
+"Follow-up batch 2" in the repo `docs/sw-mlpl-findings.md`), including two
+autograd panics that are now clean errors:
+
+| Finding | Where | Status |
+|---|---|---|
+| labeled `sinusoidal_encoding` in a residual block PANICKED the autograd tape | element-wise label merge | **Resolved** (`9cd62367`) -- per-axis label unification; the model trains |
+| a shape mismatch inside `grad` PANICKED the process | grad binary-op path | **Resolved** (`9e699317`) -- pre-validated to a clean error |
+| `embed` rejected batched `[B, T]` input the reference documents | embed forward (eager + tape) | **Resolved** (`042d2d79`) |
+| `fill`/`zeros`/`ones`, shape-derived sizes, index arithmetic over nested-fn args, `repeat` param counts rejected inside `grad` | grad constant/scope handling | **Resolved** (`61da67ae`, `82e55a6a`, `813526d6`, `369cfeb1`) |
+| `attention_weights` could not see inside `residual(chain(...))` | model attention-weights walk | **Resolved** (`8282cd6a`) |
+
+A third batch (F16 `eval_stream` include/sandbox/args; S1 server-rebuild
+hygiene) is queued as `moe-microscope-followups-3`.
