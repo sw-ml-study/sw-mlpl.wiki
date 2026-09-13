@@ -452,3 +452,18 @@ resolved audit trail):
 | `gather_rows` not marked differentiable (was forward-only) | `docs/lang-reference.md` grad list + `gather_rows` row | **Resolved** (`e1d693af`) -- now differentiable wrt the table; backward is a scatter-ADD into the addressed rows |
 | user-defined functions could not be documented as usable inside `grad` | `docs/lang-reference.md` Autograd section | **Resolved** (`41faf626`) -- `u:` calls inline onto the grad tape; grad-op list names them |
 | `softmax(x)` one-arg form (eager vs tape parity) undocumented | source behavior + lang-reference | **Resolved** (`ae7ec747`) -- eager `softmax(x)` defaults to the last axis, matching the tape |
+
+## Capability-sync pass (2026-09-12, moe-microscope follow-ups)
+
+The `moe-microscope-followups` saga resolved three grad-surface edges from the
+downstream rerun (repo `docs/sw-mlpl-findings.md`, "Follow-up batch 1"):
+
+| Finding | Where | Status |
+|---|---|---|
+| index/mask builtins (`argmax`, `one_hot`, `eq`, `gt`, `lt`, `argtop_k`) rejected inside `grad` | `docs/lang-reference.md` Autograd | **Resolved** (`54ad5849`) -- now stop-gradient constants; a top-1 router mask trains inside the loss |
+| `repeat` rejected inside a traced user function | `docs/lang-reference.md` Autograd | **Resolved** (`a9ae2a79`) -- unrolled onto the tape |
+| `grad` returned a silent all-zero gradient for a disconnected loss | `docs/lang-reference.md` `grad` entry | **Resolved** (`e505784c`) -- now a loud error |
+
+A second downstream batch (F9-F15, "Follow-up batch 2" in the repo findings
+doc) is queued as `moe-microscope-followups-2` -- notably F10, a Rust panic in
+`sinusoidal_encoding` on the autograd tape, which must become a clean error.
