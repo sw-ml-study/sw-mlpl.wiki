@@ -484,3 +484,17 @@ autograd panics that are now clean errors:
 
 A third batch (F16 `eval_stream` include/sandbox/args; S1 server-rebuild
 hygiene) is queued as `moe-microscope-followups-3`.
+
+## Capability-sync pass (2026-09-13, moe-microscope follow-ups 3)
+
+The `moe-microscope-followups-3` saga added the eval-server surface F16 asked
+for (repo `docs/sw-mlpl-findings.md`, "Follow-up batch 3"):
+
+| Finding | Where | Status |
+|---|---|---|
+| no over-the-wire `include` (module-split lessons needed a client bundler) | eval request / SSE | **Resolved** (`902f14e2`) -- `includes` map resolved via the in-memory source provider (sandboxed) |
+| no filesystem sandbox for server-run programs | serve config | **Resolved** (`855fb551`) -- `--fs-root` confines the fs builtins; unset = refused |
+| no `args` on the eval request | eval request | **Resolved** (`f85cc657`) -- feeds the `args()` builtin |
+
+A fourth batch (F19 matmul-panic, F20 take-index-in-grad, F21 adam-in-user-fn,
+F22 adam-state-by-name) is queued as `moe-microscope-followups-4`.
