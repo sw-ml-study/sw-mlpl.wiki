@@ -498,3 +498,19 @@ for (repo `docs/sw-mlpl-findings.md`, "Follow-up batch 3"):
 
 A fourth batch (F19 matmul-panic, F20 take-index-in-grad, F21 adam-in-user-fn,
 F22 adam-state-by-name) is queued as `moe-microscope-followups-4`.
+
+## Capability-sync pass (2026-09-13, moe-microscope follow-ups 4)
+
+The `moe-microscope-followups-4` saga resolved the optimizer-state + grad-panic
+batch (repo `docs/sw-mlpl-findings.md`, "Follow-up batch 4"):
+
+| Finding | Where | Status |
+|---|---|---|
+| matmul inner-dim mismatch PANICKED inside grad | grad matmul path | **Resolved** (`bbcf59dc`) -- clean shape error (matmul analogue of F18) |
+| take's index unbound / out-of-range PANIC inside an inlined user fn | grad take path | **Resolved** (`e6070964`) -- traced-scope resolution + clean out-of-range |
+| adam moment state survived rebinding a name to a new model; no reset | optimizer state | **Resolved** (`7d89e953`) -- `reset_optimizer()` builtin + clear-on-rebind |
+| adam inside a user function trained frame-local copies | optimizer / frame scope | **Resolved** (`9d69cd04`) -- writes persist across the frame |
+
+A separate downstream (../demo-coding-agent) filed five findings (CA1-CA5),
+queued as `demo-coding-agent-findings`; CA2 (undefined-function diagnostic) is
+the highest-value meta-fix.
