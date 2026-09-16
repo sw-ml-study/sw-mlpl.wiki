@@ -225,7 +225,7 @@ Current equivalents generally live under a component workspace, for example `com
 
 It remains useful as historical release context but should not be used alone to answer “what exists today?”
 
-### E-009: Engram documentation spans obsolete “planned” and current implemented states
+### E-009: Engram documentation spans obsolete "planned" and current implemented states
 
 **Severity: Medium.** Older files such as `docs/status.md`, `docs/plan.md`, `docs/missing-demos.md`, `docs/gaps-to-be-addressed.md`, and `docs/are-we-driven-yet.md` describe Engram generically as future research or lacking an API. Current source and references contain:
 
@@ -528,3 +528,15 @@ array-centric error message misled every natural-name guess.
 | `"a" + "b"` failed | binop | **Resolved** (`4eaa6b60`) -- `+` concatenates two strings |
 | `write_text` could not create parent dirs | fs | **Resolved** (`5dfc6d42`) -- new sandboxed `make_dir` builtin |
 | docs said "symlinks never followed" (behavior was fine) | glossary + lang-reference | **Resolved** (`d92778db`) -- wording corrected (walk skips symlink dirs; reads follow, confined) |
+
+## Capability-sync pass (2026-09-16, moe-microscope follow-ups 5)
+
+The `moe-microscope-followups-5` saga closed the rerun-after-follow-ups-4 batch
+(repo `docs/sw-mlpl-findings.md`, "Follow-up batch 5"): the F22 fix was
+necessary-but-not-sufficient, plus two more grad-surface scope findings.
+
+| Finding | Where | Status |
+|---|---|---|
+| adam step counter shared per-optimizer cross-contaminated sequential variants | optimizer state | **Resolved** (`3ffd7266`) -- step counter keyed per parameter (`adam:<param>`); dropped by `clear_param`/`reset_optimizer` |
+| reshape dims bound to a user-fn argument dropped the gradient inside grad | grad shape-dims path | **Resolved** (`fca6043c`) -- reshape/windows/reduce/TensorCtor dims resolve through the traced scope |
+| apply_engram ids bound to a user-fn argument not seen inside grad | grad engram path | **Resolved** (`1b4d29e5`) -- ids resolve through the traced scope (same fix as gather_rows) |
