@@ -514,3 +514,17 @@ batch (repo `docs/sw-mlpl-findings.md`, "Follow-up batch 4"):
 A separate downstream (../demo-coding-agent) filed five findings (CA1-CA5),
 queued as `demo-coding-agent-findings`; CA2 (undefined-function diagnostic) is
 the highest-value meta-fix.
+
+## Capability-sync pass (2026-09-14, demo-coding-agent findings)
+
+A coding-agent downstream (../demo-coding-agent) reported five findings
+(CA1-CA5 in the repo `docs/sw-mlpl-findings.md`), all shipped. Shared root: the
+array-centric error message misled every natural-name guess.
+
+| Finding | Where | Status |
+|---|---|---|
+| undefined function reported the array diagnostic, not "unknown function" | fncall dispatch | **Resolved** (`c236f3dd`) -- the meta-fix; names the real problem |
+| no `len` builtin (only `list_len`/`tally`) | eval | **Resolved** (`c66c24cd`) -- polymorphic `len` over string lists + arrays |
+| `"a" + "b"` failed | binop | **Resolved** (`4eaa6b60`) -- `+` concatenates two strings |
+| `write_text` could not create parent dirs | fs | **Resolved** (`5dfc6d42`) -- new sandboxed `make_dir` builtin |
+| docs said "symlinks never followed" (behavior was fine) | glossary + lang-reference | **Resolved** (`d92778db`) -- wording corrected (walk skips symlink dirs; reads follow, confined) |
