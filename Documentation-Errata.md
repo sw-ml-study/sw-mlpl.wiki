@@ -540,3 +540,29 @@ necessary-but-not-sufficient, plus two more grad-surface scope findings.
 | adam step counter shared per-optimizer cross-contaminated sequential variants | optimizer state | **Resolved** (`3ffd7266`) -- step counter keyed per parameter (`adam:<param>`); dropped by `clear_param`/`reset_optimizer` |
 | reshape dims bound to a user-fn argument dropped the gradient inside grad | grad shape-dims path | **Resolved** (`fca6043c`) -- reshape/windows/reduce/TensorCtor dims resolve through the traced scope |
 | apply_engram ids bound to a user-fn argument not seen inside grad | grad engram path | **Resolved** (`1b4d29e5`) -- ids resolve through the traced scope (same fix as gather_rows) |
+
+## Capability-sync pass (2026-09-18, reasoning-from-scratch numerics)
+
+The `reasoning-from-scratch-numerics` saga delivered the core grad/dtype/lexer
+asks from ../reasoning-from-scratch (RS1-RS12 in the repo's
+`docs/sw-mlpl-findings.md`), plus two findings surfaced mid-saga: RS-escape
+(LaTeX string literals) and S4 (../demo-mlpl-libraries: an uncatchable
+empty-array crash).
+
+| Finding | Where | Status |
+|---|---|---|
+| sqrt/sin/cos not differentiable | grad unary ops | **Resolved** (`0dfa3eae`) -- tape backward rules added |
+| no scientific-notation literals | lexer | **Resolved** (`2a774891`) -- `1e-4`/`6.02e23` accepted |
+| pow not differentiable | grad | **Resolved** (`8a1fe24a`) -- integer exponents via repeated product; loud error otherwise |
+| string literals reject unknown escapes | lexer | **Resolved** (`3250cea9`) -- unknown escapes lenient (LaTeX round-trips) |
+| matmul rank-3 misleading error | matmul (eager + grad) | **Resolved** (`fdb5e675`) -- actionable "batched not supported" message |
+| softmax(a, axis) not differentiable | grad softmax | **Resolved** (`363391a6`) -- axis-aware, rank-general |
+| transpose_axes not differentiable | grad transpose | **Resolved** (`1abe8f10`) -- general permutation, inverse-perm backward |
+| no bf16/f16 in reinterpret | byte dtypes | **Resolved** (`a34cc230`) -- bf16/f16 decode (decode-only) |
+| scalar + empty array aborts the process | array broadcast | **Resolved** (`1ce43dc2`) -- empty broadcast yields an empty array |
+
+Still queued (not blockers): autograd-partition (crate at the module ceiling)
+and the general constant-exponent pow (PowConst) behind it. Library rows
+(grad clipping, weight decay, string helpers) belong in ../demo-mlpl-libraries;
+regex/tokenizer/HTTP in ../demo-extensions; MLX-not-compiled is a distribution
+call.
