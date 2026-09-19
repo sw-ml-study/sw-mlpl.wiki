@@ -566,3 +566,15 @@ and the general constant-exponent pow (PowConst) behind it. Library rows
 (grad clipping, weight decay, string helpers) belong in ../demo-mlpl-libraries;
 regex/tokenizer/HTTP in ../demo-extensions; MLX-not-compiled is a distribution
 call.
+
+## Capability-sync pass (2026-09-18, autograd-partition refactor)
+
+Internal refactor, no user-facing capability change. The autograd component
+was partitioned to clear its module ceilings: a new `mlpl-autograd-backward`
+crate now holds the reverse-mode backward pass, its pure gradient kernels, and
+the cross-entropy kernels (moved out of `mlpl-autograd`/`mlpl-autograd-tape`),
+and `tensor_reduce` was split into `tensor_reduce` + `tensor_transform`. The
+dependency graph is acyclic (array < tape < backward < autograd) and every
+crate is under the module ceiling. Any wiki reference to the old two-crate
+autograd layout (`mlpl-autograd` + `mlpl-autograd-tape` only) should note the
+third crate. This unblocks a clean general-exponent `pow` (PowConst) node.
