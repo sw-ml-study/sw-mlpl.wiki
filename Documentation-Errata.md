@@ -578,3 +578,11 @@ dependency graph is acyclic (array < tape < backward < autograd) and every
 crate is under the module ceiling. Any wiki reference to the old two-crate
 autograd layout (`mlpl-autograd` + `mlpl-autograd-tape` only) should note the
 third crate. This unblocks a clean general-exponent `pow` (PowConst) node.
+
+## Capability-sync pass (2026-09-18, general constant-exponent pow)
+
+`pow(x, k)` inside `grad` now differentiates for ANY constant exponent
+(fractional, negative, large) via a `PowConst` tape node (`d/dx x^k =
+k*x^(k-1)`), not just small positive integers. A param-dependent exponent is
+rejected (the two-sided rule is out of scope). Enabled by the autograd-partition
+refactor. Resolved (`1c8ce456`).
