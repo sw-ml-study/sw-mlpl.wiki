@@ -586,3 +586,11 @@ third crate. This unblocks a clean general-exponent `pow` (PowConst) node.
 k*x^(k-1)`), not just small positive integers. A param-dependent exponent is
 rejected (the two-sided rule is out of scope). Enabled by the autograd-partition
 refactor. Resolved (`1c8ce456`).
+
+## grad-soundness-records pass (2026-09-22, demo-decision-model + microgpt-mlpl)
+
+| Finding | Where | Status |
+|---|---|---|
+| `attention` / `causal_attention` rows claimed "Tape-lowered for `heads=1`" / "forward-only for `heads>1`"; multi-head is differentiable and trains | `docs/lang-reference.md` attention rows | **Resolved** (`67c2ca86`) -- rows say differentiable for any `heads` dividing `d_model`; no-bias note added; pinned by `grad_traced_args_tests::multi_head_causal_attention_trains` |
+| grad section silent on comparison operators (they errored while `lt`/`gt`/`eq` worked) | `docs/lang-reference.md` Autograd section | **Resolved** (`67c2ca86`) -- operators are stop-gradient masks like the builtins; documented with the causal-mask example |
+| grad could silently fold a `u:` call whose body reads a param (wrong gradient) | source behavior | **Resolved** (`ab858695`) -- documented in the grad section; optimizer steps error on a listed param with no gradient |
