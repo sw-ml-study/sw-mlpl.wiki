@@ -32,6 +32,10 @@ MLPL supports user functions, iteration, scoped constructs, conditional behavior
 
 Functions are values: namespace-qualified references, partial application, and `call` support higher-order code. `each`, `table`, `atop`, and `over` provide common array-oriented mapping and composition patterns.
 
+The [transducers literate walkthrough](https://sw-ml-study.github.io/sw-mlpl/literate/transducers.html) builds Clojure-style transducers from partials and records alone.
+
+Scripts read the way a Python developer expects: `format("step {:4d} | loss {:.4f}", step, loss)` uses Python's format mini-language, `write(...)` prints without a newline, `str_concat` takes any number of strings, `and` / `or` / `not` short-circuit on scalars and act as elementwise masks on arrays, and `{loss, grads: g} = u:step(b)` destructures a record (also after `?`). All of these compile to native code as well.
+
 ## Autograd and training
 
 ```mermaid
